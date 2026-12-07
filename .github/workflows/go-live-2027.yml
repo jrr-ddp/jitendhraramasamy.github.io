@@ -1,0 +1,158 @@
+# Publishes the new website at 00:00:00 on 1 January 2027, Dubai time (UTC+4),
+# which is 20:00:00 UTC on 31 December 2026.
+#
+# At that moment it opens a pull request from Enhanced-Website-2027 into each
+# target branch and merges it: first Enhancement-2026 (the branch GitHub Pages
+# publishes the live site from), then main.
+#
+# GitHub can start scheduled runs late, or occasionally skip one, so several
+# runs are scheduled well before midnight. Each run checks the branches, waits
+# until the exact second, then merges. A run that starts after the merges are
+# done finds nothing to do and stops, as do the yearly repeats of these dates.
+#
+# To check the setup at any time without changing anything:
+# Actions tab > "Go live on 1 Jan 2027" > Run workflow (leave "Dry run" ticked).
+
+name: Go live on 1 Jan 2027
+
+on:
+  schedule:
+    - cron: '13 16 31 12 *'
+    - cron: '43 17 31 12 *'
+    - cron: '7 19 31 12 *'
+    - cron: '38 19 31 12 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (only check the branches; open and merge nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: go-live-2027
+  cancel-in-progress: false
+
+env:
+  GO_LIVE_UTC: '2026-12-31T20:00:00Z'
+  SOURCE_BRANCH: Enhanced-Website-2027
+  TARGET_BRANCHES: Enhancement-2026 main
+  SITE_URL: https://jitendhraramasamy.site/
+  SITE_MARKER: id="project-modal"
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  go-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Check branches
+        id: check
+        run: |
+          set -euo pipefail
+          target=$(date -u -d "$GO_LIVE_UTC" +%s)
+          left=$(( target - $(date -u +%s) ))
+          echo "Go-live: $GO_LIVE_UTC (00:00:00 on 1 Jan 2027 in Dubai). Now: $(date -u +%FT%TZ). Seconds to go: $left"
+
+          gh api "repos/$REPO/branches/$SOURCE_BRANCH" --jq '"\(.name) is at \(.commit.sha[0:7])"'
+          pending=0
+          for base in $TARGET_BRANCHES; do
+            ahead=$(gh api "repos/$REPO/compare/$base...$SOURCE_BRANCH" --jq .ahead_by)
+            echo "$base: $ahead commit(s) to merge from $SOURCE_BRANCH"
+            if [ "$ahead" -gt 0 ]; then pending=$(( pending + 1 )); fi
+          done
+
+          go=true
+          if [ "$pending" -eq 0 ]; then
+            echo "Everything is already merged. Nothing to do."; go=false
+          elif [ "$left" -lt -21600 ]; then
+            echo "The go-live time passed more than 6 hours ago. Not merging."; go=false
+          elif [ "$left" -gt 17400 ]; then
+            echo "Too early to wait from here. The runs scheduled on 31 December will do the merge."; go=false
+          elif [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: checks passed. Nothing was opened or merged."; go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for 00:00:00 in Dubai
+        if: steps.check.outputs.go == 'true'
+        run: |
+          set -euo pipefail
+          target=$(date -u -d "$GO_LIVE_UTC" +%s)
+          while :; do
+            left=$(( target - $(date -u +%s) ))
+            if [ "$left" -le 0 ]; then break; fi
+            if [ "$left" -gt 2 ]; then sleep $(( left - 2 )); else sleep 0.2; fi
+          done
+          echo "It is $(date -u +%T.%3N) UTC, midnight in Dubai."
+
+      - name: Open and merge the pull requests
+        if: steps.check.outputs.go == 'true'
+        run: |
+          set -uo pipefail
+          owner=${REPO%%/*}
+
+          merge_into() {
+            local base=$1 ahead pr title sha
+            ahead=$(gh api "repos/$REPO/compare/$base...$SOURCE_BRANCH" --jq .ahead_by) || return 1
+            if [ "$ahead" -eq 0 ]; then echo "$base: already up to date."; return 0; fi
+            title="Go live: $SOURCE_BRANCH into $base"
+
+            pr=$(gh api "repos/$REPO/pulls?state=open&base=$base&head=$owner:$SOURCE_BRANCH" --jq '.[0].number // empty') || pr=""
+            if [ -z "$pr" ]; then
+              pr=$(gh api -X POST "repos/$REPO/pulls" -f title="$title" -f head="$SOURCE_BRANCH" -f base="$base" \
+                     -f body="Opened and merged automatically at 00:00 on 1 January 2027 (Dubai time) by the go-live workflow." \
+                     --jq .number) || pr=""
+            fi
+
+            if [ -n "$pr" ]; then
+              for attempt in 1 2 3 4 5; do
+                if sha=$(gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=merge --jq .sha); then
+                  echo "$base: merged pull request #$pr (${sha:0:7}) at $(date -u +%T) UTC."
+                  echo "- **$base**: merged pull request #$pr at $(date -u +%T) UTC" >> "$GITHUB_STEP_SUMMARY"
+                  return 0
+                fi
+                sleep 3
+              done
+            fi
+
+            echo "::warning::Could not open or merge a pull request into $base, so the branch is merged directly."
+            gh api -X POST "repos/$REPO/merges" -f base="$base" -f head="$SOURCE_BRANCH" -f commit_message="$title" > /dev/null || return 1
+            echo "$base: merged directly at $(date -u +%T) UTC."
+            echo "- **$base**: merged directly (no pull request) at $(date -u +%T) UTC" >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          status=0
+          for base in $TARGET_BRANCHES; do
+            merge_into "$base" || { echo "::error::Merging $SOURCE_BRANCH into $base failed."; status=1; }
+          done
+          exit $status
+
+      - name: Ask GitHub Pages to rebuild
+        if: steps.check.outputs.go == 'true'
+        continue-on-error: true
+        run: |
+          gh api -X POST "repos/$REPO/pages/builds" --jq '"Pages build: \(.status)"'
+
+      - name: Confirm the new site is live
+        if: steps.check.outputs.go == 'true'
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsSL --max-time 20 "$SITE_URL?golive=$(date +%s)" | grep -qF "$SITE_MARKER"; then
+              echo "The new site is live at $(date -u +%T) UTC."
+              echo "- New site confirmed live at $(date -u +%T) UTC" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::warning::The new site did not appear within 10 minutes. Check the 'pages build and deployment' run in the Actions tab."

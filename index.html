@@ -1240,7 +1240,13 @@
             <h2 class="section-title">Let's build something <span class="accent-text">great together.</span></h2>
             <p class="contact__text">Have a project in mind? Whether you have a project, a question, or just want to connect — my inbox is always open.</p>
 
-            <div class="status-pill"><i class="ri-briefcase-4-line"></i> Open to new projects</div>
+            <div class="contact__meta">
+              <div class="status-pill"><i class="ri-briefcase-4-line"></i> Open to new projects</div>
+              <div class="contact__clock mono" id="contact-clock" hidden>
+                <i class="ri-sun-line" aria-hidden="true"></i>
+                <span><time id="contact-time"></time> in Dubai <span class="contact__tz">(GMT+4)</span></span>
+              </div>
+            </div>
 
             <ul class="contact__channels">
               <li>
@@ -1275,6 +1281,7 @@
           </div>
 
           <form class="contact__form" id="contact-form" novalidate>
+            <span class="contact__progress" aria-hidden="true"></span>
             <h3 class="contact__form-title">Send a message</h3>
             <div class="field">
               <input type="text" id="contact-name" name="user_name" class="field__input" placeholder=" " autocomplete="name" required>

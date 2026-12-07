@@ -456,32 +456,42 @@
   });
 
   /* ==================== SCROLL REVEALS ==================== */
+  // fromTo with explicit end values, never gsap.from: a from() tween reads its end
+  // state from the element, and ScrollTrigger re-reads it on every refresh. On cards
+  // with a CSS transform transition (.spotlight) that read lands mid-transition, so
+  // the start offset was recorded as the end and the cards never moved up.
   if (animate) {
+    const settled = { opacity: 1, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 };
+
     $$('[data-reveal]').forEach((el) => {
       const type = el.dataset.reveal;
       const from = { opacity: 0, y: 40 };
       if (type === 'left') Object.assign(from, { x: -70, y: 0, rotateY: 22, transformPerspective: 1200 });
       if (type === 'title') Object.assign(from, { y: 50, rotateX: -40, transformPerspective: 900, transformOrigin: '50% 100%' });
       if (type === 'scale') Object.assign(from, { y: 70, scale: 0.94 });
-      gsap.from(el, {
-        ...from,
+      gsap.fromTo(el, from, {
+        ...settled,
         duration: 1.3,
         ease: 'expo.out',
+        clearProps: 'transform',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
       });
     });
 
     $$('[data-reveal-group]').forEach((group) => {
       const is3d = group.dataset.revealGroup === '3d';
-      gsap.from(group.children, {
+      gsap.fromTo(group.children, {
         opacity: 0,
         y: 60,
         rotateX: is3d ? 28 : 0,
         transformPerspective: 1000,
         transformOrigin: '50% 100%',
+      }, {
+        ...settled,
         duration: 1.2,
         ease: 'expo.out',
         stagger: 0.09,
+        clearProps: 'transform',
         scrollTrigger: { trigger: group, start: 'top 85%', once: true },
       });
     });
@@ -1023,6 +1033,55 @@
     });
   }
 
+  /* ==================== CONTACT CARD ==================== */
+  const contactPanel = $('.contact__panel');
+  if (contactPanel) {
+    // The border light only animates while the card is on screen
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        contactPanel.classList.toggle('is-live', entries[0].isIntersecting);
+      }).observe(contactPanel);
+    }
+
+    if (finePointer) {
+      let raf = 0;
+      contactPanel.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = contactPanel.getBoundingClientRect();
+          contactPanel.style.setProperty('--px', `${e.clientX - r.left}px`);
+          contactPanel.style.setProperty('--py', `${e.clientY - r.top}px`);
+        });
+      }, { passive: true });
+    }
+  }
+
+  // Local time in Dubai, so visitors in other time zones know when to expect a reply
+  const clock = $('#contact-clock');
+  if (clock) {
+    let timeFmt = null;
+    let hourFmt = null;
+    try {
+      timeFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', minute: '2-digit' });
+      hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', hourCycle: 'h23' });
+    } catch (err) { /* no time zone data: leave the clock hidden */ }
+
+    if (timeFmt) {
+      const timeEl = $('#contact-time', clock);
+      const icon = $('i', clock);
+      const tick = () => {
+        const now = new Date();
+        const hour = parseInt(hourFmt.format(now), 10);
+        timeEl.textContent = timeFmt.format(now);
+        timeEl.dateTime = now.toISOString();
+        icon.className = hour >= 6 && hour < 19 ? 'ri-sun-line' : 'ri-moon-clear-line';
+      };
+      tick();
+      clock.hidden = false;
+      setTimeout(() => { tick(); setInterval(tick, 60000); }, 60050 - (Date.now() % 60000));
+    }
+  }
+
   /* ==================== CONTACT FORM (EmailJS) ==================== */
   const form = $('#contact-form');
   if (form) {
@@ -1037,7 +1096,35 @@
       out.classList.toggle('is-success', type === 'success');
     };
 
-    fields.forEach((f) => f.addEventListener('input', () => f.closest('.field').classList.remove('is-invalid')));
+    // Gold line on top of the form fills as each field becomes valid
+    const isFilled = (f) => {
+      const v = f.value.trim();
+      return !!v && (f.type !== 'email' || emailRe.test(v));
+    };
+    const updateProgress = () => {
+      const done = fields.filter(isFilled).length;
+      form.style.setProperty('--progress', done / fields.length);
+      form.classList.toggle('is-complete', done === fields.length);
+      if (done === fields.length && out.classList.contains('is-error')) setMsg('', '');
+    };
+
+    const flyPlane = () => {
+      if (reduceMotion) return;
+      const from = $('i', submit).getBoundingClientRect();
+      const box = form.getBoundingClientRect();
+      const plane = document.createElement('i');
+      plane.className = 'ri-send-plane-fill contact__plane';
+      plane.setAttribute('aria-hidden', 'true');
+      plane.style.left = `${from.left - box.left - 3}px`;
+      plane.style.top = `${from.top - box.top - 4}px`;
+      plane.addEventListener('animationend', () => plane.remove());
+      form.appendChild(plane);
+    };
+
+    fields.forEach((f) => f.addEventListener('input', () => {
+      f.closest('.field').classList.remove('is-invalid');
+      updateProgress();
+    }));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1063,17 +1150,28 @@
       label.textContent = 'Sending…';
       icon.className = 'ri-loader-4-line';
 
-      try {
-        await window.emailjs.sendForm('service_22zun55', 'template_aza5dvj', form, 'FMUmsp_OxWTjXq0YF');
-        setMsg('Thank you, your message has been sent. I will get back to you soon.', 'success');
-        form.reset();
-        setTimeout(() => setMsg('', ''), 6000);
-      } catch (err) {
-        setMsg('Something went wrong. Please try again or reach me on WhatsApp.', 'error');
-      } finally {
-        submit.classList.remove('is-loading');
+      const restore = () => {
+        submit.classList.remove('is-sent');
         label.textContent = 'Send Message';
         icon.className = 'ri-send-plane-line';
+      };
+
+      try {
+        await window.emailjs.sendForm('service_22zun55', 'template_aza5dvj', form, 'FMUmsp_OxWTjXq0YF');
+        submit.classList.remove('is-loading');
+        flyPlane();
+        submit.classList.add('is-sent');
+        label.textContent = 'Message sent';
+        icon.className = 'ri-check-line';
+        setMsg('Thank you, your message has been sent. I will get back to you soon.', 'success');
+        form.reset();
+        updateProgress();
+        setTimeout(restore, 3200);
+        setTimeout(() => setMsg('', ''), 6000);
+      } catch (err) {
+        submit.classList.remove('is-loading');
+        restore();
+        setMsg('Something went wrong. Please try again or reach me on WhatsApp.', 'error');
       }
     });
   }

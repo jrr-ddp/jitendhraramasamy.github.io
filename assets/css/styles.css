@@ -2016,7 +2016,85 @@ html:not(.js) .skill__fill { width: calc(var(--level) * 1%); }
     linear-gradient(var(--card), var(--card)) padding-box,
     linear-gradient(140deg, rgb(var(--accent-rgb) / 0.45), var(--line) 35%, var(--line) 65%, rgb(var(--accent-2-rgb) / 0.45)) border-box;
   box-shadow: var(--shadow);
+  position: relative;
+  isolation: isolate;
+  --px: 50%;
+  --py: 30%;
 }
+
+/* Two bands of light (gold, then steel blue) travel slowly around the border.
+   Both pseudo-elements sit between the panel's own background and its content. */
+@property --cp-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 200deg;
+}
+
+.contact__panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 2px;
+  border-radius: inherit;
+  /* each band is a comet: a long fading tail and a bright head at the leading edge */
+  background: conic-gradient(from var(--cp-angle),
+    transparent 0 50%,
+    rgb(var(--accent-rgb) / 0.12) 58%,
+    rgb(var(--accent-rgb) / 0.85) 72%,
+    var(--accent) 75%,
+    transparent 76.5% 84%,
+    rgb(var(--accent-2-rgb) / 0.1) 88%,
+    rgb(var(--accent-2-rgb) / 0.75) 97%,
+    transparent 98.5%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.contact__panel.is-live::before { animation: cp-orbit 10s linear infinite; }
+
+@keyframes cp-orbit { to { --cp-angle: 560deg; } }
+
+/* Soft light that follows the cursor across the card */
+.contact__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(560px circle at var(--px) var(--py), rgb(var(--accent-rgb) / 0.13), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.contact__panel:hover::after { opacity: 1; }
+
+.contact__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.contact__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--chip-bg);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.contact__clock[hidden] { display: none; }
+.contact__clock i { font-size: 1rem; color: var(--accent); }
+.contact__clock time { color: var(--title); font-weight: 500; }
+.contact__tz { color: var(--dim); }
 
 .contact__intro .section-title {
   font-size: clamp(2rem, 4.2vw, 3.2rem);
@@ -2028,6 +2106,9 @@ html:not(.js) .skill__fill { width: calc(var(--level) * 1%); }
   max-width: 30rem;
   margin-bottom: 1.5rem;
 }
+
+.contact__intro,
+.contact__form { z-index: 1; }
 
 .contact__channels {
   display: grid;
@@ -2098,6 +2179,55 @@ html:not(.js) .skill__fill { width: calc(var(--level) * 1%); }
   border-radius: 26px;
   background: var(--chip-bg);
   border: 1px solid var(--line);
+  position: relative;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* The form lifts into focus while someone is typing in it */
+.contact__form:focus-within {
+  border-color: rgb(var(--accent-rgb) / 0.45);
+  box-shadow: 0 34px 70px -38px rgb(var(--accent-rgb) / 0.45), 0 0 0 5px rgb(var(--accent-rgb) / 0.06);
+}
+
+/* Gold line along the top that fills as the three fields are completed */
+.contact__progress {
+  position: absolute;
+  top: -1px;
+  left: 26px;
+  right: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.4), var(--accent));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.contact__form.is-complete .contact__progress { box-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.7); }
+
+.contact__form.is-complete #contact-submit:not(.is-loading):not(.is-sent) {
+  box-shadow: 0 18px 36px -14px rgba(10, 16, 30, 0.55), 0 0 0 1px rgb(var(--accent-rgb) / 0.7), 0 0 26px -4px rgb(var(--accent-rgb) / 0.55);
+}
+
+#contact-submit.is-sent { pointer-events: none; }
+
+/* Paper plane that flies off the button when a message is sent */
+.contact__plane {
+  position: absolute;
+  z-index: 5;
+  font-size: 1.35rem;
+  color: var(--accent);
+  pointer-events: none;
+  animation: plane-fly 1.4s ease-in-out forwards;
+}
+
+/* a short wind-up back and down, then a climb out to the top right */
+@keyframes plane-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  22% { transform: translate(-22px, 12px) rotate(-6deg) scale(1.2); opacity: 1; }
+  72% { transform: translate(170px, -210px) rotate(-18deg) scale(0.9); opacity: 1; }
+  100% { transform: translate(260px, -330px) rotate(-24deg) scale(0.5); opacity: 0; }
 }
 
 .contact__form-title {

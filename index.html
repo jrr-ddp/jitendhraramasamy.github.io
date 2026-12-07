@@ -1,1078 +1,1300 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jitendhra Ramasamy — Full Stack Developer with 15+ years building Desktop, Web & Mobile applications. Based in UAE.">
-  <meta property="og:title" content="Jitendhra Ramasamy — Full Stack Developer">
-  <meta property="og:description" content="15+ years building scalable software across Desktop, Web & Mobile. Based in UAE.">
+  <title>Jitendhra Ramasamy | Full Stack Developer</title>
+  <meta name="description" content="Jitendhra Ramasamy, Senior Full Stack Developer with 15+ years building Desktop, Web & Mobile applications. Based in Dubai, UAE.">
+  <meta name="theme-color" content="#f6f4ef">
+
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/Jitendhra1.png">
+  <meta property="og:url" content="https://jitendhraramasamy.site/">
+  <meta property="og:title" content="Jitendhra Ramasamy | Full Stack Developer">
+  <meta property="og:description" content="15+ years building scalable software across Desktop, Web & Mobile. Based in UAE.">
+  <meta property="og:image" content="https://jitendhraramasamy.site/assets/img/JRR%20Formal.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="shortcut icon" type="image/png" href="assets/img/Header_Logo.png">
+  <link rel="icon" type="image/png" href="assets/img/Header_Logo.png">
 
-  <!-- Remix Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Theme before first paint (no flash) -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('jrr-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/JRR%20Formal.jpeg">
 
-  <!-- Swiper CSS -->
-  <link rel="stylesheet" href="assets/css/swiper-bundle1.min.css">
-
-  <!-- Main CSS -->
   <link rel="stylesheet" href="assets/css/styles.css">
-
-  <title>Jitendhra Ramasamy — Full Stack Developer</title>
 </head>
 
 <body>
 
+  <!-- ==================== PRELOADER ==================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__logo"><img src="assets/img/Header_Logo.png" alt="" width="215" height="100"></span>
+      <span class="preloader__count mono"><span id="preloader-count">0</span>%</span>
+    </div>
+    <div class="preloader__bar"><span id="preloader-bar"></span></div>
+  </div>
+
+  <!-- ==================== BACKGROUND LAYERS ==================== -->
+  <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
   <!-- ==================== HEADER ==================== -->
   <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#home" class="nav__logo">JRR<span class="nav__logo-dot">.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" class="nav__logo" aria-label="Jitendhra Ramasamy, home"><img src="assets/img/Header_Logo.png" alt="" width="215" height="100"></a>
 
-      <div class="nav__menu" id="nav-menu">
-        <ul class="nav__list">
-          <li><a href="#home"          class="nav__link active-link"><i class="ri-home-5-line"></i><span>Home</span></a></li>
-          <li><a href="#about"         class="nav__link"><i class="ri-account-circle-line"></i><span>About</span></a></li>
-          <li><a href="#skills"        class="nav__link"><i class="ri-code-s-slash-line"></i><span>Skills</span></a></li>
-          <li><a href="#qualification" class="nav__link"><i class="ri-time-line"></i><span>Journey</span></a></li>
-          <li><a href="#services"      class="nav__link"><i class="ri-briefcase-line"></i><span>Services</span></a></li>
-          <li><a href="#portfolio"     class="nav__link"><i class="ri-layout-grid-line"></i><span>Projects</span></a></li>
-          <li><a href="#contact"       class="nav__link"><i class="ri-chat-3-line"></i><span>Contact</span></a></li>
-        </ul>
-        <div class="nav__close" id="nav-close"><i class="ri-close-line"></i></div>
-      </div>
+      <ul class="nav__list" id="nav-list">
+        <li><a href="#home" class="nav__link is-active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav__link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav__link" data-section="skills">Skills</a></li>
+        <li><a href="#qualification" class="nav__link" data-section="qualification">Journey</a></li>
+        <li><a href="#services" class="nav__link" data-section="services">Services</a></li>
+        <li><a href="#portfolio" class="nav__link" data-section="portfolio">Projects</a></li>
+        <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
+        <li class="nav__indicator" aria-hidden="true"></li>
+      </ul>
 
       <div class="nav__actions">
-        <i class="ri-moon-line change-theme" id="theme-button" title="Toggle theme"></i>
-        <div class="nav__toggle" id="nav-toggle"><i class="ri-menu-4-line"></i></div>
+        <button class="icon-btn" id="theme-button" type="button" aria-label="Switch to dark theme">
+          <i class="ri-sun-line"></i>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta magnetic"><span>Let's talk</span></a>
+        <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger"><span></span><span></span></span>
+        </button>
       </div>
     </nav>
   </header>
 
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu__list">
+      <li><a href="#home" class="mobile-menu__link">Home</a></li>
+      <li><a href="#about" class="mobile-menu__link">About</a></li>
+      <li><a href="#skills" class="mobile-menu__link">Skills</a></li>
+      <li><a href="#qualification" class="mobile-menu__link">Journey</a></li>
+      <li><a href="#services" class="mobile-menu__link">Services</a></li>
+      <li><a href="#portfolio" class="mobile-menu__link">Projects</a></li>
+      <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+    </ul>
+    <div class="mobile-menu__foot">
+      <a href="https://www.linkedin.com/in/jitendhra-ramaswamy-sd-de/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+      <a href="https://github.com/jrr-ddp" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ri-github-line"></i></a>
+      <a href="https://watermelon.team/" target="_blank" rel="noopener noreferrer" aria-label="Watermelon Team"><i class="ri-global-line"></i></a>
+    </div>
+  </div>
+
   <main>
 
     <!-- ==================== HERO ==================== -->
-    <section class="hero section" id="home">
-      <div class="hero__bg-grid" aria-hidden="true"></div>
-      <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
-      <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
-
-      <div class="hero__container container">
+    <section class="hero" id="home" data-scene="home">
+      <div class="container hero__container">
 
         <div class="hero__content">
-          <!-- <div class="hero__badge">
-            <span class="hero__badge-pulse"></span>
-            Available for new projects
-          </div> -->
+          <div class="hero__eyebrow" data-hero-fade>
+            <span class="hero__eyebrow-item"><i class="ri-briefcase-4-line"></i> Open to new projects</span>
+            <span class="hero__eyebrow-item hero__eyebrow-loc"><i class="ri-map-pin-line"></i> Dubai, UAE</span>
+          </div>
 
           <h1 class="hero__title">
-            Hi, I'm<br>
-            <span class="hero__name">Jitendhra<br>Ramasamy</span>
+            <span class="reveal-line"><span class="reveal-line__inner">Jitendhra</span></span>
+            <span class="reveal-line"><span class="reveal-line__inner hero__surname">Ramasamy</span></span>
           </h1>
 
-          <div class="hero__role">
-            <span class="hero__role-bracket">&lt;</span>
-            <span id="typewriter-text"></span>
-            <span class="hero__role-bracket"> /&gt;</span>
+          <div class="hero__role mono" data-hero-fade>
+            <span class="hero__role-rule" aria-hidden="true"></span><span id="typewriter-text">Full Stack Developer</span>
           </div>
 
-          <p class="hero__tagline">
-            15+ years building scalable software across<br>Desktop, Web &amp; Mobile. Based in UAE.
+          <p class="hero__tagline" data-hero-fade>
+            15+ years engineering scalable software across Desktop, Web &amp; Mobile: enterprise systems, kiosks, integrations and automation. Based in UAE.
           </p>
 
-          <div class="hero__cta">
-            <a href="assets/pdf/Jitendhra Ramasamy.pdf" download target="_blank" class="btn btn--primary">
-              <i class="ri-download-2-line"></i> Download CV
+          <div class="hero__cta" data-hero-fade>
+            <a href="assets/pdf/Jitendhra Ramasamy.pdf" download target="_blank" class="btn btn--primary magnetic">
+              <i class="ri-download-2-line"></i><span>Download CV</span>
             </a>
-            <a href="#portfolio" class="btn btn--outline">
-              View Projects <i class="ri-arrow-right-line"></i>
+            <a href="#portfolio" class="btn btn--ghost magnetic">
+              <span>View Projects</span><i class="ri-arrow-right-line btn__arrow"></i>
             </a>
           </div>
 
-          <div class="hero__social">
-            <a href="https://www.linkedin.com/in/jitendhra-ramaswamy-sd-de/" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="LinkedIn">
-              <i class="ri-linkedin-box-line"></i>
-            </a>
-            <a href="https://github.com/jrr-ddp" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="GitHub">
-              <i class="ri-github-line"></i>
-            </a>
-            <a href="https://watermelon.team/" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="WatermelonTech">
-              <i class="ri-global-line"></i>
-            </a>
+          <div class="hero__social" data-hero-fade>
+            <a href="https://www.linkedin.com/in/jitendhra-ramaswamy-sd-de/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+            <a href="https://github.com/jrr-ddp" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="ri-github-line"></i></a>
+            <a href="https://watermelon.team/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Watermelon Team"><i class="ri-global-line"></i></a>
           </div>
         </div>
 
         <div class="hero__visual">
-          <div class="hero__photo-wrap">
-            <div class="hero__photo-ring hero__photo-ring--outer"></div>
-            <div class="hero__photo-ring hero__photo-ring--inner"></div>
-            <div class="hero__photo">
-              <img src="assets/img/Jitendhra1.png" alt="Jitendhra Ramasamy">
-            </div>
-          </div>
+          <div class="hero-card tilt" data-tilt data-tilt-max="9" data-tilt-scope="#home">
+            <div class="tilt__inner hero-card__inner">
+              <div class="hero-card__halo" aria-hidden="true"></div>
 
-          <div class="hero__stats">
-            <div class="hero__stat">
-              <span class="hero__stat-num" data-target="15">00</span>
-              <span class="hero__stat-label">Years Exp.</span>
-            </div>
-            <div class="hero__stat">
-              <span class="hero__stat-num" data-target="22">00</span>
-              <span class="hero__stat-label">Projects</span>
-            </div>
-            <div class="hero__stat">
-              <span class="hero__stat-num" data-target="7">00</span>
-              <span class="hero__stat-label">Companies</span>
+              <div class="hero-card__frame">
+                <img src="assets/img/JRR%20Formal.jpeg" alt="Jitendhra Ramasamy" width="928" height="1152" fetchpriority="high" decoding="async">
+                <div class="hero-card__shine" aria-hidden="true"></div>
+                <div class="hero-card__plate">
+                  <span class="hero-card__plate-label mono">Current role</span>
+                  <span class="hero-card__plate-role">Founder &amp; Software Consultant</span>
+                  <span class="hero-card__plate-co"><i class="ri-building-2-line"></i> Watermelon Team, Dubai, UAE</span>
+                </div>
+              </div>
+
+              <div class="chip chip--1"><i class="ri-code-s-slash-line"></i> C# / .NET</div>
+              <div class="chip chip--2"><i class="ri-stack-line"></i> Enterprise systems</div>
+              <div class="chip chip--3"><i class="ri-robot-2-line"></i> Automation &amp; AI</div>
             </div>
           </div>
         </div>
+      </div>
 
+      <div class="container hero__bottom" data-hero-fade>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__value"><span class="stat__num" data-target="15">15</span><span class="stat__plus">+</span></span>
+            <span class="stat__label">Years experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value"><span class="stat__num" data-target="22">22</span><span class="stat__plus">+</span></span>
+            <span class="stat__label">Projects delivered</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value"><span class="stat__num" data-target="7">07</span><span class="stat__plus">+</span></span>
+            <span class="stat__label">Companies</span>
+          </div>
+        </div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+          <span class="mono">Scroll</span>
+          <span class="scroll-cue__icon"><i class="ri-arrow-down-line"></i></span>
+        </a>
       </div>
     </section>
 
+    <!-- ==================== TECH MARQUEE ==================== -->
+    <div class="marquee" aria-label="Technologies I work with">
+      <div class="marquee__row">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>C#</span><i aria-hidden="true">/</i><span>.NET</span><i aria-hidden="true">/</i><span>WPF / XAML</span><i aria-hidden="true">/</i><span>ASP.NET Core</span><i aria-hidden="true">/</i><span>Blazor</span><i aria-hidden="true">/</i><span>Entity Framework</span><i aria-hidden="true">/</i><span>SignalR</span><i aria-hidden="true">/</i><span>REST APIs</span><i aria-hidden="true">/</i><span>SQL Server</span><i aria-hidden="true">/</i><span>Flutter</span><i aria-hidden="true">/</i>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span>C#</span><i aria-hidden="true">/</i><span>.NET</span><i aria-hidden="true">/</i><span>WPF / XAML</span><i aria-hidden="true">/</i><span>ASP.NET Core</span><i aria-hidden="true">/</i><span>Blazor</span><i aria-hidden="true">/</i><span>Entity Framework</span><i aria-hidden="true">/</i><span>SignalR</span><i aria-hidden="true">/</i><span>REST APIs</span><i aria-hidden="true">/</i><span>SQL Server</span><i aria-hidden="true">/</i><span>Flutter</span><i aria-hidden="true">/</i>
+          </div>
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--reverse">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>Selenium</span><i aria-hidden="true">/</i><span>ML.NET</span><i aria-hidden="true">/</i><span>RPA</span><i aria-hidden="true">/</i><span>Python</span><i aria-hidden="true">/</i><span>Power BI</span><i aria-hidden="true">/</i><span>Tableau</span><i aria-hidden="true">/</i><span>Crystal Reports</span><i aria-hidden="true">/</i><span>MySQL</span><i aria-hidden="true">/</i><span>Oracle</span><i aria-hidden="true">/</i><span>Git</span><i aria-hidden="true">/</i><span>JWT, SAML, Okta SSO</span><i aria-hidden="true">/</i>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span>Selenium</span><i aria-hidden="true">/</i><span>ML.NET</span><i aria-hidden="true">/</i><span>RPA</span><i aria-hidden="true">/</i><span>Python</span><i aria-hidden="true">/</i><span>Power BI</span><i aria-hidden="true">/</i><span>Tableau</span><i aria-hidden="true">/</i><span>Crystal Reports</span><i aria-hidden="true">/</i><span>MySQL</span><i aria-hidden="true">/</i><span>Oracle</span><i aria-hidden="true">/</i><span>Git</span><i aria-hidden="true">/</i><span>JWT, SAML, Okta SSO</span><i aria-hidden="true">/</i>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== ABOUT ==================== -->
-    <section class="about section" id="about">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">About Me</span>
-          <h2 class="section__title">About Me</h2>
+    <section class="about section" id="about" data-scene="about">
+      <div class="container about__grid">
+
+        <div class="about__visual" data-reveal="left">
+          <div class="about-card tilt" data-tilt data-tilt-max="8">
+            <div class="tilt__inner about-card__inner">
+              <div class="about-card__back" aria-hidden="true"></div>
+              <div class="about-card__frame">
+                <img src="assets/img/JRR%20Casual.jpeg" alt="Jitendhra Ramasamy, casual portrait" width="896" height="1200" loading="lazy" decoding="async">
+              </div>
+              <div class="about-card__exp">
+                <strong>15+</strong>
+                <span>Years of building<br>real-world software</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="about__grid">
-          <div class="about__photo-col">
-            <div class="about__photo-frame">
-              <img src="assets/img/about_Jithu.jpeg" alt="Jitendhra Ramasamy" class="about__img" loading="lazy">
-              <div class="about__photo-corner about__photo-corner--tl"></div>
-              <div class="about__photo-corner about__photo-corner--br"></div>
+        <div class="about__content">
+          <div class="eyebrow" data-reveal>About me</div>
+          <h2 class="section-title" data-reveal="title">I turn complex business problems into <span class="accent-text">reliable, elegant software.</span></h2>
+
+          <blockquote class="about__quote" data-reveal>
+            <i class="ri-double-quotes-l"></i>
+            <p>Every invention is a predefined Memory — So use your Memory to redefine it.</p>
+          </blockquote>
+
+          <p class="about__bio" data-reveal>
+            I strongly believe that every invention starts with memory, and I use mine to explore technologies and achieve my goals. With solid experience in software development and data handling, I'm dedicated to continuously learning and staying updated with the latest technologies. I approach challenges from unique perspectives — delivering high-quality results that leave clients truly satisfied.
+          </p>
+
+          <div class="about__pillars" data-reveal-group>
+            <div class="pillar spotlight">
+              <i class="ri-computer-line"></i>
+              <div><h3>Desktop</h3><p>WPF, XAML, C#</p></div>
+            </div>
+            <div class="pillar spotlight">
+              <i class="ri-window-line"></i>
+              <div><h3>Web</h3><p>ASP.NET Core, Blazor</p></div>
+            </div>
+            <div class="pillar spotlight">
+              <i class="ri-smartphone-line"></i>
+              <div><h3>Mobile</h3><p>Flutter, Dart</p></div>
+            </div>
+            <div class="pillar spotlight">
+              <i class="ri-robot-2-line"></i>
+              <div><h3>Data &amp; Automation</h3><p>SQL, Selenium, Power BI</p></div>
             </div>
           </div>
 
-          <div class="about__content">
-            <blockquote class="about__quote">
-              <i class="ri-double-quotes-l about__quote-icon"></i>
-              Every invention is a predefined Memory — So use your Memory to redefine it.
-            </blockquote>
-            <p class="about__bio">
-              I strongly believe that every invention starts with memory, and I use mine to explore technologies and achieve my goals. With solid experience in software development and data handling, I'm dedicated to continuously learning and staying updated with the latest technologies. I approach challenges from unique perspectives — delivering high-quality results that leave clients truly satisfied.
-            </p>
-            <div class="about__actions">
-              <a href="assets/pdf/Jitendhra Ramasamy.pdf" download target="_blank" class="btn btn--primary">
-                <i class="ri-download-2-line"></i> Download CV
-              </a>
-              <a href="assets/pdf/Jitendhra Ramasamy Project Presentation.ppsx" download target="_blank" class="btn btn--ghost">
-                <i class="ri-slideshow-line"></i> Projects PPT
-              </a>
-            </div>
+          <div class="about__actions" data-reveal>
+            <a href="assets/pdf/Jitendhra Ramasamy.pdf" download target="_blank" class="btn btn--primary magnetic">
+              <i class="ri-download-2-line"></i><span>Download CV</span>
+            </a>
+            <a href="assets/pdf/Jitendhra Ramasamy Project Presentation.ppsx" download target="_blank" class="btn btn--ghost magnetic">
+              <i class="ri-slideshow-line"></i><span>Projects PPT</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== SKILLS ==================== -->
-    <section class="skills section" id="skills">
+    <section class="skills section" id="skills" data-scene="skills">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Tech Stack</span>
-          <h2 class="section__title">Skills &amp; Expertise</h2>
-          <p class="section__subtitle">Technologies I work with, measured in real-world experience</p>
-        </div>
+        <header class="section-head">
+          <div class="eyebrow" data-reveal>Tech stack</div>
+          <h2 class="section-title" data-reveal="title">Skills &amp; <span class="accent-text">Expertise</span></h2>
+          <p class="section-sub" data-reveal>Technologies I work with, measured in real-world experience.</p>
+        </header>
 
-        <div class="skills__tabs" role="tablist">
-          <button class="skills__tab active" role="tab" data-tab="frontend"><i class="ri-layout-line"></i> Frontend</button>
-          <button class="skills__tab" role="tab" data-tab="backend"><i class="ri-code-s-slash-line"></i> Backend</button>
-          <button class="skills__tab" role="tab" data-tab="automation"><i class="ri-robot-line"></i> Automation &amp; AI <span class="timeline__badge timeline__badge--current" style="font-size:0.6rem;padding:2px 7px;margin-left:5px;vertical-align:middle;">&#9733; NEW</span></button>
-          <button class="skills__tab" role="tab" data-tab="apis"><i class="ri-plug-2-line"></i> APIs</button>
-          <button class="skills__tab" role="tab" data-tab="database"><i class="ri-database-2-line"></i> Databases</button>
-          <button class="skills__tab" role="tab" data-tab="languages"><i class="ri-code-box-line"></i> Languages</button>
-          <button class="skills__tab" role="tab" data-tab="devops"><i class="ri-tools-line"></i> DevOps</button>
-          <button class="skills__tab" role="tab" data-tab="bi"><i class="ri-bar-chart-line"></i> BI &amp; Reporting</button>
-          <button class="skills__tab" role="tab" data-tab="design"><i class="ri-palette-line"></i> UI/UX &amp; Design Tools</button>
+        <div class="tabs skills__tabs" role="tablist" aria-label="Skill categories" data-reveal>
+          <span class="tabs__indicator" aria-hidden="true"></span>
+          <button class="tabs__btn is-active" role="tab" aria-selected="true" data-tab="frontend" type="button"><i class="ri-layout-line"></i> Frontend</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="backend" type="button"><i class="ri-code-s-slash-line"></i> Backend</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="automation" type="button"><i class="ri-robot-line"></i> Automation &amp; AI <span class="tabs__new">New</span></button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="apis" type="button"><i class="ri-plug-2-line"></i> APIs</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="database" type="button"><i class="ri-database-2-line"></i> Databases</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="languages" type="button"><i class="ri-code-box-line"></i> Languages</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="devops" type="button"><i class="ri-tools-line"></i> DevOps</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="bi" type="button"><i class="ri-bar-chart-line"></i> BI &amp; Reporting</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-tab="design" type="button"><i class="ri-palette-line"></i> UI/UX &amp; Design Tools</button>
         </div>
 
         <div class="skills__panels">
 
-          <!-- UI & Frontend -->
-          <div class="skills__panel active" data-panel="frontend">
+          <!-- Frontend -->
+          <div class="skills__panel is-active" data-panel="frontend" role="tabpanel">
             <div class="skills__grid">
-               <div class="skill__item" data-width="80">
-                <div class="skill__meta"><span class="skill__name">XAML / WPF</span><span class="skill__badge skill__badge--strong">Strong</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">7+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="80">
-                <div class="skill__meta"><span class="skill__name">HTML / CSS</span><span class="skill__badge skill__badge--strong">Strong</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">6+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">JavaScript</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">Flutter</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
+              <article class="skill spotlight" style="--level:80">
+                <div class="skill__head"><h3 class="skill__name">XAML / WPF</h3><span class="badge badge--strong">Strong</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">7+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:80">
+                <div class="skill__head"><h3 class="skill__name">HTML / CSS</h3><span class="badge badge--strong">Strong</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">6+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">JavaScript</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">Flutter</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
             </div>
           </div>
 
           <!-- Backend -->
-          <div class="skills__panel" data-panel="backend">
+          <div class="skills__panel" data-panel="backend" role="tabpanel" hidden>
             <div class="skills__grid">
-              <div class="skill__item" data-width="80">
-                <div class="skill__meta"><span class="skill__name">C# / .NET</span><span class="skill__badge skill__badge--strong">Strong</span>
-                                <span class="skill__badge skill__badge--top">Top Skill</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">6+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">ASP.NET Core (Blazor Server)</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="75">
-                <div class="skill__meta"><span class="skill__name">Entity Framework Core</span><span class="skill__badge skill__badge--competent">Competent</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">5+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">Secure Authentication (JWT, SAML, Okta SSO)</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">SignalR</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- APIs & Services -->
-          <div class="skills__panel" data-panel="apis">
-            <div class="skills__grid">
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">Scalable REST APIs (ASP.NET Core)</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">API Integration</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="75">
-                <div class="skill__meta"><span class="skill__name">HTTP / JSON</span><span class="skill__badge skill__badge--competent">Competent</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">5+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">Swagger / OpenAPI</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Databases -->
-          <div class="skills__panel" data-panel="database">
-            <div class="skills__grid">
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">MS SQL Server</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="75">
-                <div class="skill__meta"><span class="skill__name">MySQL</span><span class="skill__badge skill__badge--competent">Competent</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">5+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Oracle</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">LiteDB</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Isar DB</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Languages -->
-          <div class="skills__panel" data-panel="languages">
-            <div class="skills__grid">
-              <div class="skill__item" data-width="80">
-                <div class="skill__meta"><span class="skill__name">C#</span><span class="skill__badge skill__badge--strong">Strong</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">6+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Dart</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Python</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">VB.NET</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
+              <article class="skill spotlight skill--top" style="--level:80">
+                <div class="skill__head"><h3 class="skill__name">C# / .NET</h3><span class="skill__badges"><span class="badge badge--top"><i class="ri-star-fill"></i> Top Skill</span><span class="badge badge--strong">Strong</span></span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">6+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">ASP.NET Core (Blazor Server)</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:75">
+                <div class="skill__head"><h3 class="skill__name">Entity Framework Core</h3><span class="badge badge--competent">Competent</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">5+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">Secure Authentication (JWT, SAML, Okta SSO)</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">SignalR</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
             </div>
           </div>
 
           <!-- Automation & AI -->
-          <div class="skills__panel" data-panel="automation">
+          <div class="skills__panel" data-panel="automation" role="tabpanel" hidden>
             <div class="skills__grid">
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">Selenium</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">Enterprise Web Automation Solutions</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">AI Form Automation (ML.NET)</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta">
-                  <span class="skill__name">AI-powered Dynamic Element Detection</span>
-                  <span class="skill__badge skill__badge--developing">Developing</span>
-                </div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer">
-                  <span class="skill__years">2+ Years</span>
-                </div>
-              </div>
-
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta">
-                  <span class="skill__name">Self-healing Test Automation</span>
-                  <span class="skill__badge skill__badge--developing">Developing</span>
-                </div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer">
-                  <span class="skill__years">2+ Years</span>
-                </div>
-              </div>
-
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">RPA / Workflow Automation</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">Selenium</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">Enterprise Web Automation Solutions</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">AI Form Automation (ML.NET)</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">AI-powered Dynamic Element Detection</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Self-healing Test Automation</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">RPA / Workflow Automation</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
             </div>
           </div>
 
-          <!-- Tools & DevOps -->
-          <div class="skills__panel" data-panel="devops">
+          <!-- APIs -->
+          <div class="skills__panel" data-panel="apis" role="tabpanel" hidden>
             <div class="skills__grid">
-              <div class="skill__item" data-width="90">
-                <div class="skill__meta"><span class="skill__name">Visual Studio</span><span class="skill__badge skill__badge--advanced">Advanced</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">10+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="85">
-                <div class="skill__meta"><span class="skill__name">Git</span><span class="skill__badge skill__badge--proficient">Proficient</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">8+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">Postman</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">Scalable REST APIs (ASP.NET Core)</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">API Integration</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:75">
+                <div class="skill__head"><h3 class="skill__name">HTTP / JSON</h3><span class="badge badge--competent">Competent</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">5+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">Swagger / OpenAPI</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div class="skills__panel" data-panel="database" role="tabpanel" hidden>
+            <div class="skills__grid">
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">MS SQL Server</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:75">
+                <div class="skill__head"><h3 class="skill__name">MySQL</h3><span class="badge badge--competent">Competent</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">5+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Oracle</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">LiteDB</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Isar DB</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="skills__panel" data-panel="languages" role="tabpanel" hidden>
+            <div class="skills__grid">
+              <article class="skill spotlight" style="--level:80">
+                <div class="skill__head"><h3 class="skill__name">C#</h3><span class="badge badge--strong">Strong</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">6+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Dart</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Python</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">VB.NET</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- DevOps -->
+          <div class="skills__panel" data-panel="devops" role="tabpanel" hidden>
+            <div class="skills__grid">
+              <article class="skill spotlight" style="--level:90">
+                <div class="skill__head"><h3 class="skill__name">Visual Studio</h3><span class="badge badge--advanced">Advanced</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">10+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:85">
+                <div class="skill__head"><h3 class="skill__name">Git</h3><span class="badge badge--proficient">Proficient</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">8+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">Postman</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
             </div>
           </div>
 
           <!-- BI & Reporting -->
-          <div class="skills__panel" data-panel="bi">
+          <div class="skills__panel" data-panel="bi" role="tabpanel" hidden>
             <div class="skills__grid">
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">Crystal Reports</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="60">
-                <div class="skill__meta"><span class="skill__name">MS Power BI</span><span class="skill__badge skill__badge--intermediate">Intermediate</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">3+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Tableau</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">Crystal Reports</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:60">
+                <div class="skill__head"><h3 class="skill__name">MS Power BI</h3><span class="badge badge--intermediate">Intermediate</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">3+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Tableau</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
             </div>
           </div>
 
-           <!-- Design -->
-          <div class="skills__panel" data-panel="design">
+          <!-- Design -->
+          <div class="skills__panel" data-panel="design" role="tabpanel" hidden>
             <div class="skills__grid">
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Adobe XD</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="50">
-                <div class="skill__meta"><span class="skill__name">Photoshop</span><span class="skill__badge skill__badge--developing">Developing</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">2+ Years</span></div>
-              </div>
-              <div class="skill__item" data-width="70">
-                <div class="skill__meta"><span class="skill__name">Illustrator</span><span class="skill__badge skill__badge--capable">Capable</span></div>
-                <div class="skill__track"><div class="skill__fill"></div></div>
-                <div class="skill__footer"><span class="skill__years">4+ Years</span></div>
-              </div>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Adobe XD</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:50">
+                <div class="skill__head"><h3 class="skill__name">Photoshop</h3><span class="badge badge--developing">Developing</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">2+ Years</span>
+              </article>
+              <article class="skill spotlight" style="--level:70">
+                <div class="skill__head"><h3 class="skill__name">Illustrator</h3><span class="badge badge--capable">Capable</span></div>
+                <div class="skill__bar"><span class="skill__fill"></span></div>
+                <span class="skill__years mono">4+ Years</span>
+              </article>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ==================== QUALIFICATION ==================== -->
-    <section class="qualification section" id="qualification">
+    <!-- ==================== JOURNEY ==================== -->
+    <section class="journey section" id="qualification" data-scene="qualification">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">My Journey</span>
-          <h2 class="section__title">Experience &amp; Education</h2>
+        <header class="section-head">
+          <div class="eyebrow" data-reveal>My journey</div>
+          <h2 class="section-title" data-reveal="title">Experience &amp; <span class="accent-text">Education</span></h2>
+        </header>
+
+        <div class="tabs tabs--segmented journey__tabs" role="tablist" aria-label="Journey" data-reveal>
+          <span class="tabs__indicator" aria-hidden="true"></span>
+          <button class="tabs__btn is-active" role="tab" aria-selected="true" data-qtab="work" type="button"><i class="ri-briefcase-line"></i> Work Experience</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-qtab="education" type="button"><i class="ri-graduation-cap-line"></i> Education</button>
         </div>
 
-        <div class="qual__tabs">
-          <button class="qual__tab active" data-qtab="work"><i class="ri-briefcase-line"></i> Work Experience</button>
-          <button class="qual__tab" data-qtab="education"><i class="ri-graduation-cap-line"></i> Education</button>
+        <!-- Work -->
+        <div class="timeline is-active" data-qpanel="work" role="tabpanel">
+          <div class="timeline__line" aria-hidden="true"><span class="timeline__progress"></span></div>
+          <ol class="timeline__list">
+            <li class="tl-item">
+              <span class="tl-item__marker tl-item__marker--live" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-badge tl-badge--live">Current</span><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Jun 2026 – Present</span></div>
+                <h3 class="tl-card__role">Founder &amp; Software Solutions Consultant</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> <span><a href="https://watermelon.team/" target="_blank" rel="noopener noreferrer">Watermelon Team</a>, Dubai, UAE</span></p>
+                <p class="tl-card__text">Designing and delivering custom software solutions for clients, from requirements and architecture to deployment and support.</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Oct 2024 – Jun 2026</span></div>
+                <h3 class="tl-card__role">Senior Software Developer</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> CivilSoft, Dubai, UAE</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Sep 2022 – Oct 2024</span></div>
+                <h3 class="tl-card__role">Senior Software Developer</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Klystron Global, Dubai, UAE</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Jul 2021 – Sep 2022</span></div>
+                <h3 class="tl-card__role">Technology Developer</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> TransNational Computer L.L.C, Dubai, UAE</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Jun 2018 – Jul 2021</span></div>
+                <h3 class="tl-card__role">Software Developer / Data Analyst</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Shapoorji Pallonji Mid East LLC, Dubai, UAE</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Jul 2013 – May 2018</span></div>
+                <h3 class="tl-card__role">Software Engineer / DB Developer</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Cethar Healthcare Services Pvt Ltd, India</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Apr 2012 – Jun 2013</span></div>
+                <h3 class="tl-card__role">Software Developer</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Splendsys Tech Serve Pvt Ltd, India</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Jan 2011 – Apr 2012</span></div>
+                <h3 class="tl-card__role">UI/UX Designer</h3>
+                <p class="tl-card__org"><i class="ri-map-pin-line"></i> Freelance, India</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker tl-item__marker--first" aria-hidden="true"><i class="ri-flag-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> Jul 2010 – Apr 2012</span></div>
+                <h3 class="tl-card__role">Software &amp; Hardware Technician</h3>
+                <p class="tl-card__org"><i class="ri-map-pin-line"></i> Freelance, India</p>
+              </div>
+            </li>
+          </ol>
         </div>
 
-        <div class="qual__panel active" data-qpanel="work">
-          <div class="timeline">
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot timeline__dot--current"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__badge timeline__badge--current">Current</span>
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Oct 2024 – Present</span>
-                </div>
-                <h3 class="timeline__role">Senior Software Developer</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> CivilSoft — Dubai, UAE</span>
+        <!-- Education -->
+        <div class="timeline" data-qpanel="education" role="tabpanel" hidden>
+          <div class="timeline__line" aria-hidden="true"><span class="timeline__progress"></span></div>
+          <ol class="timeline__list">
+            <li class="tl-item">
+              <span class="tl-item__marker tl-item__marker--live" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-badge tl-badge--live">Latest</span><span class="tl-badge tl-badge--progress">In Progress</span><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2026</span></div>
+                <h3 class="tl-card__role">Flutter Essentials</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Flutter Crash Course</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Sep 2022 – Oct 2024</span>
-                </div>
-                <h3 class="timeline__role">Senior Software Developer</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Klystron Global — Dubai, UAE</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker tl-item__marker--live" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-badge tl-badge--live">Latest</span><span class="tl-badge tl-badge--progress">In Progress</span><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2026</span></div>
+                <h3 class="tl-card__role">AI Professional Certificate</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Google</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Jul 2021 – Sep 2022</span>
-                </div>
-                <h3 class="timeline__role">Technology Developer</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> TransNational Computer L.L.C — Dubai, UAE</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2025</span></div>
+                <h3 class="tl-card__role">Flutter Basics</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Flutter Crash Course</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Jun 2018 – Jul 2021</span>
-                </div>
-                <h3 class="timeline__role">Software Developer / Data Analyst</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Shapoorji Pallonji Mid East LLC — Dubai, UAE</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2025</span></div>
+                <h3 class="tl-card__role">AI MasterClass</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Freedom With AI</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Jul 2013 – May 2018</span>
-                </div>
-                <h3 class="timeline__role">Software Engineer / DB Developer</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Cethar Healthcare Services Pvt Ltd — India</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2021</span></div>
+                <h3 class="tl-card__role">Complete Android Development Course</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> I-Hack</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Apr 2012 – Jun 2013</span>
-                </div>
-                <h3 class="timeline__role">Software Developer</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Splendsys Tech Serve Pvt Ltd — India</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2021</span></div>
+                <h3 class="tl-card__role">Python Programming</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Guvi Geek Network</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Jan 2011 – Apr 2012</span>
-                </div>
-                <h3 class="timeline__role">UI/UX Designer</h3>
-                <span class="timeline__company"><i class="ri-map-pin-line"></i> Freelance — India</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2020 – 2021</span></div>
+                <h3 class="tl-card__role">HTML &amp; CSS</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Udemy</p>
               </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot timeline__dot--last"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> Jul 2010 – Apr 2012</span>
-                </div>
-                <h3 class="timeline__role">Software &amp; Hardware Technician</h3>
-                <span class="timeline__company"><i class="ri-map-pin-line"></i> Freelance — India</span>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2018 – 2020</span></div>
+                <h3 class="tl-card__role">Complete SQL Mastery</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Udemy</p>
               </div>
-            </div>
-
-          </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2017 – 2020</span></div>
+                <h3 class="tl-card__role">C# MasterClass</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Udemy</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2012 – 2014</span></div>
+                <h3 class="tl-card__role">Diploma in .NET Programming</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> SRM InfoTech, India</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2010 – 2012</span></div>
+                <h3 class="tl-card__role">Oracle Database Administrator</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> NIIT, India</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-item__marker tl-item__marker--first" aria-hidden="true"><i class="ri-flag-line"></i></span>
+              <div class="tl-card spotlight">
+                <div class="tl-card__meta"><span class="tl-card__date mono"><i class="ri-calendar-line"></i> 2006 – 2010</span></div>
+                <h3 class="tl-card__role">B.E. Information Technology</h3>
+                <p class="tl-card__org"><i class="ri-building-line"></i> Anna University, Chennai, India</p>
+              </div>
+            </li>
+          </ol>
         </div>
-
-        <div class="qual__panel" data-qpanel="education">
-          <div class="timeline">
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot timeline__dot--current"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__badge timeline__badge--current">Latest</span>
-                  <span class="timeline__badge timeline__badge--progress">InProgress</span>
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2026</span>
-                </div>
-                <h3 class="timeline__role">Flutter Essentials</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Flutter Crash Course</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot timeline__dot--current"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__badge timeline__badge--current">Latest</span>
-                  <span class="timeline__badge timeline__badge--progress">InProgress</span>
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2026</span>
-                </div>
-                <h3 class="timeline__role">AI Professional Certificate</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Google</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2025</span>
-                </div>
-                <h3 class="timeline__role">Flutter Basics</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Flutter Crash Course</span>
-              </div>
-            </div>
-
-             <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2025</span>
-                </div>
-                <h3 class="timeline__role">AI MasterClass</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Freedom With AI</span>
-              </div>
-            </div>
-
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2021</span>
-                </div>
-                <h3 class="timeline__role">Complete Android Development Course</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> I-Hack</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2021</span>
-                </div>
-                <h3 class="timeline__role">Python Programming</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Guvi Geek Network</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2020 – 2021</span>
-                </div>
-                <h3 class="timeline__role">HTML &amp; CSS</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Udemy</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2018 – 2020</span>
-                </div>
-                <h3 class="timeline__role">Complete SQL Mastery</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Udemy</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2017 – 2020</span>
-                </div>
-                <h3 class="timeline__role">C# MasterClass</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Udemy</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2012 – 2014</span>
-                </div>
-                <h3 class="timeline__role">Diploma in .NET Programming</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> SRM InfoTech — India</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2010 – 2012</span>
-                </div>
-                <h3 class="timeline__role">Oracle Database Administrator</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> NIIT — India</span>
-              </div>
-            </div>
-
-            <div class="timeline__item">
-              <div class="timeline__node"><div class="timeline__dot timeline__dot--last"></div></div>
-              <div class="timeline__card">
-                <div class="timeline__card-header">
-                  <span class="timeline__date"><i class="ri-calendar-line"></i> 2006 – 2010</span>
-                </div>
-                <h3 class="timeline__role">B.E. Information Technology</h3>
-                <span class="timeline__company"><i class="ri-building-line"></i> Anna University — Chennai, India</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
       </div>
     </section>
 
     <!-- ==================== SERVICES ==================== -->
-    <section class="services section" id="services">
+    <section class="services section" id="services" data-scene="services">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">What I Offer</span>
-          <h2 class="section__title">Services</h2>
-        </div>
-        <div class="services__grid">
+        <header class="section-head">
+          <div class="eyebrow" data-reveal>What I offer</div>
+          <h2 class="section-title" data-reveal="title">Services built for <span class="accent-text">real business impact</span></h2>
+        </header>
 
-          <div class="service__card">
-            <div class="service__icon-wrap"><i class="ri-code-s-slash-line"></i></div>
-            <h3 class="service__title">Software Development</h3>
-            <ul class="service__list">
-              <li>Desktop, Web &amp; Mobile Applications</li>
-              <li>Full-stack .NET Development</li>
-              <li>Custom UI/UX Implementation</li>
-              <li>Database Design &amp; Cloud Setup</li>
-            </ul>
-          </div>
+        <div class="services__grid" data-reveal-group="3d">
+          <article class="service tilt" data-tilt data-tilt-max="7">
+            <div class="tilt__inner service__inner spotlight">
+              <div class="service__icon"><i class="ri-code-s-slash-line"></i></div>
+              <h3 class="service__title">Software Development</h3>
+              <ul class="service__list">
+                <li>Desktop, Web &amp; Mobile Applications</li>
+                <li>Full-stack .NET Development</li>
+                <li>Custom UI/UX Implementation</li>
+                <li>Database Design &amp; Cloud Setup</li>
+              </ul>
+            </div>
+          </article>
 
-          <div class="service__card">
-            <div class="service__icon-wrap"><i class="ri-global-line"></i></div>
-            <h3 class="service__title">Website Services</h3>
-            <ul class="service__list">
-              <li>Responsive Website Development</li>
-              <li>Website Design &amp; Branding</li>
-              <li>Hosting &amp; Deployment</li>
-              <li>Ongoing Maintenance</li>
-            </ul>
-          </div>
+          <article class="service tilt" data-tilt data-tilt-max="7">
+            <div class="tilt__inner service__inner spotlight">
+              <div class="service__icon"><i class="ri-global-line"></i></div>
+              <h3 class="service__title">Website Services</h3>
+              <ul class="service__list">
+                <li>Responsive Website Development</li>
+                <li>Website Design &amp; Branding</li>
+                <li>Hosting &amp; Deployment</li>
+                <li>Ongoing Maintenance</li>
+              </ul>
+            </div>
+          </article>
 
-          <div class="service__card">
-            <div class="service__icon-wrap"><i class="ri-layout-line"></i></div>
-            <h3 class="service__title">UI/UX Design</h3>
-            <ul class="service__list">
-              <li>User Interface Design</li>
-              <li>User Experience Flows</li>
-              <li>Logo &amp; Brand Identity</li>
-              <li>Prototyping in Adobe XD</li>
-            </ul>
-          </div>
+          <article class="service tilt" data-tilt data-tilt-max="7">
+            <div class="tilt__inner service__inner spotlight">
+              <div class="service__icon"><i class="ri-layout-line"></i></div>
+              <h3 class="service__title">UI/UX Design</h3>
+              <ul class="service__list">
+                <li>User Interface Design</li>
+                <li>User Experience Flows</li>
+                <li>Logo &amp; Brand Identity</li>
+                <li>Prototyping in Adobe XD</li>
+              </ul>
+            </div>
+          </article>
 
-          <div class="service__card">
-            <div class="service__icon-wrap"><i class="ri-database-2-line"></i></div>
-            <h3 class="service__title">Data Services</h3>
-            <ul class="service__list">
-              <li>Cloud &amp; On-premises Data Handling</li>
-              <li>Database Integration &amp; Migration</li>
-              <li>Data Warehouse Development</li>
-              <li>ETL &amp; Automation Pipelines</li>
-            </ul>
-          </div>
+          <article class="service tilt" data-tilt data-tilt-max="7">
+            <div class="tilt__inner service__inner spotlight">
+              <div class="service__icon"><i class="ri-database-2-line"></i></div>
+              <h3 class="service__title">Data Services</h3>
+              <ul class="service__list">
+                <li>Cloud &amp; On-premises Data Handling</li>
+                <li>Database Integration &amp; Migration</li>
+                <li>Data Warehouse Development</li>
+                <li>ETL &amp; Automation Pipelines</li>
+              </ul>
+            </div>
+          </article>
 
-          <div class="service__card">
-            <div class="service__icon-wrap"><i class="ri-bar-chart-box-line"></i></div>
-            <h3 class="service__title">Data Analysis &amp; BI</h3>
-            <ul class="service__list">
-              <li>Interactive Dashboards (Power BI, Tableau)</li>
-              <li>Ad-hoc Reports &amp; Excel Automation</li>
-              <li>Advanced SQL Scripting</li>
-              <li>Scheduled Reporting Jobs</li>
-            </ul>
-          </div>
+          <article class="service tilt" data-tilt data-tilt-max="7">
+            <div class="tilt__inner service__inner spotlight">
+              <div class="service__icon"><i class="ri-bar-chart-box-line"></i></div>
+              <h3 class="service__title">Data Analysis &amp; BI</h3>
+              <ul class="service__list">
+                <li>Interactive Dashboards (Power BI, Tableau)</li>
+                <li>Ad-hoc Reports &amp; Excel Automation</li>
+                <li>Advanced SQL Scripting</li>
+                <li>Scheduled Reporting Jobs</li>
+              </ul>
+            </div>
+          </article>
 
-          <div class="service__card">
-            <div class="service__icon-wrap"><i class="ri-settings-3-line"></i></div>
-            <h3 class="service__title">Technical Support</h3>
-            <ul class="service__list">
-              <li>Software Support &amp; Troubleshooting</li>
-              <li>Hardware Upgrades (PC &amp; Laptops)</li>
-              <li>Network Setup &amp; Configuration</li>
-              <li>System Integration</li>
-            </ul>
-          </div>
-
+          <article class="service tilt" data-tilt data-tilt-max="7">
+            <div class="tilt__inner service__inner spotlight">
+              <div class="service__icon"><i class="ri-settings-3-line"></i></div>
+              <h3 class="service__title">Technical Support</h3>
+              <ul class="service__list">
+                <li>Software Support &amp; Troubleshooting</li>
+                <li>Hardware Upgrades (PC &amp; Laptops)</li>
+                <li>Network Setup &amp; Configuration</li>
+                <li>System Integration</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==================== PROJECTS ==================== -->
-    <section class="portfolio section" id="portfolio">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Recent Work</span>
-          <h2 class="section__title">Projects</h2>
-          <p class="section__subtitle">A selection of my most impactful builds</p>
+    <section class="projects section" id="portfolio" data-scene="portfolio">
+      <div class="container projects__head">
+        <div>
+          <div class="eyebrow" data-reveal>Recent work</div>
+          <h2 class="section-title" data-reveal="title">Selected <span class="accent-text">Projects</span></h2>
+          <p class="section-sub" data-reveal>A selection of my most impactful builds.</p>
         </div>
+        <div class="projects__meta mono" data-reveal>
+          <span class="projects__count"><span id="project-current">01</span> / <span id="project-total">10</span></span>
+          <span class="projects__progress"><span id="project-progress"></span></span>
+          <span class="projects__hint"><i class="ri-arrow-left-right-line"></i> Scroll to explore</span>
+        </div>
+      </div>
 
-        <div class="projects__grid">
+      <div class="projects__viewport" id="projects-viewport">
+        <div class="projects__track" id="projects-track">
 
-          <div class="project__card project__card--featured">
-            <img src="assets/img/Project1.jpeg" alt="Hospital Management System" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Web Application · Desktop</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Hospital Management System</h3>
-                <p class="project__desc">Designed and developed a hospital web application and website to improve healthcare services.</p>
-                <a href="assets/pdf/Hospital Management System - Quick User Manual.pdf" target="_blank" rel="noopener noreferrer" class="project__link"><i class="ri-file-text-line"></i> View Docs</a>
+          <article class="project spotlight" data-platform="Web, Desktop" data-version="Version 4.1" data-doc="assets/pdf/Hospital Management System - Quick User Manual.pdf">
+            <div class="project__media project__media--contain" style="--media-bg:#00225f">
+              <img src="assets/img/Project1.jpeg" alt="Hospital Management System" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Web Application / Desktop</span>
+              <h3 class="project__title">Hospital Management System</h3>
+              <p class="project__desc">Designed and developed a hospital web application and website to improve healthcare services.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A hospital management platform that runs clinical, pharmacy, HR and finance operations from one system, alongside a public website for the hospital.</p>
+              <h4 class="pm-h">Main modules</h4>
+              <ul class="pm-list">
+                <li>Outpatient (OP) and inpatient (IP) management</li>
+                <li>Laboratory and referral lab</li>
+                <li>Pharmacy and retail pharmacy</li>
+                <li>Purchase and inventory</li>
+                <li>HR and payroll</li>
+                <li>Accounts payable and general ledger</li>
+                <li>Hospital admin, plus a separate System Admin module built in Windows Forms</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project.jpeg" alt="ERP" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Desktop · Enterprise</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Enterprise Resource Planning</h3>
-                <p class="project__desc">Developed and maintained an ERP desktop application for core business operations.</p>
-                <span class="project__link project__link--locked"><i class="ri-lock-line"></i> Confidential</span>
+          <article class="project spotlight" data-platform="Desktop">
+            <div class="project__media project__media--contain" style="--media-bg:#ffffff">
+              <img src="assets/img/Project.jpeg" alt="Enterprise Resource Planning" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop / Enterprise</span>
+              <h3 class="project__title">Enterprise Resource Planning</h3>
+              <p class="project__desc">Developed and maintained an ERP desktop application for core business operations.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip project__chip--locked"><i class="ri-lock-line"></i> Confidential</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A desktop ERP application covering the core business operations of the organisation. I worked on both new development and long-term maintenance.</p>
+              <h4 class="pm-h">My role</h4>
+              <ul class="pm-list">
+                <li>Development of new features and modules</li>
+                <li>Ongoing maintenance and support of the desktop application</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/P3.jpg" alt="RebarQuantity Recorder" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Web · Desktop</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">RebarQuantity Recorder (RQR)</h3>
-                <p class="project__desc">Fully functional Rebar Quantity application for web and desktop platforms.</p>
-                <a href="assets/pdf/RebarQuantity Recorder-QuickUserManual V1.0.pdf" target="_blank" rel="noopener noreferrer" class="project__link"><i class="ri-file-text-line"></i> View Docs</a>
+          <article class="project spotlight" data-platform="Web, Desktop" data-version="Version 1.0" data-doc="assets/pdf/RebarQuantity Recorder-QuickUserManual V1.0.pdf">
+            <div class="project__media">
+              <img src="assets/img/P3.jpg" alt="RebarQuantity Recorder" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Web / Desktop</span>
+              <h3 class="project__title">RebarQuantity Recorder (RQR)</h3>
+              <p class="project__desc">Fully functional Rebar Quantity application for web and desktop platforms.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">Records rebar quantities for each construction project and keeps them synchronised between the desktop app and a cloud server, so the whole team works from the same figures.</p>
+              <h4 class="pm-h">Key features</h4>
+              <ul class="pm-list">
+                <li>Sign-up and login, with OTP-based password reset and "keep me logged in"</li>
+                <li>Project folders, each with its own quantity entry sheet</li>
+                <li>Check-in and check-out to sync local data with the cloud server</li>
+                <li>Custom row and column headers for entry sheets</li>
+                <li>Project admins can invite members to a project</li>
+                <li>Separate report page for the recorded quantities</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project8.jpeg" alt="QuickBooks Sync" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Web · Desktop</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">QuickBooks-Sync</h3>
-                <p class="project__desc">Web and desktop app integrated with QuickBooks for seamless financial management.</p>
-                <a href="assets/pdf/QuickBooks-Sync-QuickUserManual.pdf" target="_blank" rel="noopener noreferrer" class="project__link"><i class="ri-file-text-line"></i> View Docs</a>
+          <article class="project spotlight" data-platform="Web, Desktop" data-doc="assets/pdf/QuickBooks-Sync-QuickUserManual.pdf">
+            <div class="project__media project__media--contain" style="--media-bg:#ffffff">
+              <img src="assets/img/Project8.jpeg" alt="QuickBooks Sync" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Web / Desktop</span>
+              <h3 class="project__title">QuickBooks-Sync</h3>
+              <p class="project__desc">Web and desktop app integrated with QuickBooks for seamless financial management.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A companion application integrated with QuickBooks, giving finance teams one place to manage customers, vendors, vouchers and cheques with the data kept in sync.</p>
+              <h4 class="pm-h">Key features</h4>
+              <ul class="pm-list">
+                <li>Login with company selection</li>
+                <li>Dashboard overview of users, invoices, customers, vendors and receipts</li>
+                <li>Customer and vendor profiles</li>
+                <li>Journal vouchers and chart of accounts</li>
+                <li>Cheque writing module</li>
+                <li>Cheque designer to set up the print layout of cheques</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project4.jpeg" alt="BIM Add-ins" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Autodesk Revit</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Add-ins (BIM Software)</h3>
-                <p class="project__desc">Custom Add-Ins for Autodesk Revit to enhance design and workflow automation.</p>
-                <a href="assets/pdf/Add-Ins BIM-QuickUserManual.pdf" target="_blank" rel="noopener noreferrer" class="project__link"><i class="ri-file-text-line"></i> View Docs</a>
+          <article class="project spotlight" data-platform="Autodesk Revit add-in" data-doc="assets/pdf/Add-Ins BIM-QuickUserManual.pdf">
+            <div class="project__media">
+              <img src="assets/img/Project4.jpeg" alt="BIM Add-ins" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Autodesk Revit</span>
+              <h3 class="project__title">Add-ins (BIM Software)</h3>
+              <p class="project__desc">Custom Add-Ins for Autodesk Revit to enhance design and workflow automation.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">Custom Autodesk Revit add-ins that automate repetitive BIM modelling work: cleaning up unused content and bulk-editing elements.</p>
+              <h4 class="pm-h">Tools</h4>
+              <ul class="pm-list">
+                <li><strong>Master Purger:</strong> analyse model items, lock the ones to keep, export the analysis to CSV, then purge the rest safely</li>
+                <li><strong>Flipper:</strong> bulk flip and rotate selected elements</li>
+                <li>Works with a pre-selection or a new selection, with a focus button to locate elements in the model</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project11.jpeg" alt="Digital Banking Kiosk" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Desktop · Kiosk</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Digital Banking (Kiosk)</h3>
-                <p class="project__desc">Desktop and web banking application for self-service digital kiosk transactions.</p>
-                <a href="assets/pdf/Digital Banking(Kiosk)[Phase1] - Quick User Manual.pdf" target="_blank" rel="noopener noreferrer" class="project__link"><i class="ri-file-text-line"></i> View Docs</a>
+          <article class="project spotlight" data-platform="Kiosk, Desktop, Web" data-version="Phase 1" data-doc="assets/pdf/Digital Banking(Kiosk)[Phase1] - Quick User Manual.pdf">
+            <div class="project__media">
+              <img src="assets/img/Project11.jpeg" alt="Digital Banking Kiosk" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop / Kiosk</span>
+              <h3 class="project__title">Digital Banking (Kiosk)</h3>
+              <p class="project__desc">Desktop and web banking application for self-service digital kiosk transactions.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A bilingual (English and Arabic) self-service kiosk that takes a company customer through account onboarding and services, from company lookup to signature, without visiting a counter.</p>
+              <h4 class="pm-h">Customer journey</h4>
+              <ul class="pm-list">
+                <li>Language and customer type selection (individual or company)</li>
+                <li>Commercial Registration (CR) search, with company details retrieved from Sijilat</li>
+                <li>Review of business activities and tax status</li>
+                <li>Authorised signatory verification by ID card or passport</li>
+                <li>Contact details, countries of dealing and credit bureau consent</li>
+                <li>On-screen signature capture, add-on services and IBAN certificate issue</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project11.jpeg" alt="Vehicle Insurance Kiosk" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Desktop · Kiosk</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Vehicle Insurance (Kiosk)</h3>
-                <p class="project__desc">Desktop and web application for self-service vehicle insurance kiosk transactions.</p>
-                <span class="project__link project__link--locked"><i class="ri-lock-line"></i> Confidential</span>
+          <article class="project spotlight" data-platform="Web" data-version="Version 1.0 (pilot), 2025" data-doc="assets/pdf/Invoicer-QuickUserManual V1.0(2025).pdf">
+            <div class="project__media">
+              <img src="assets/img/Project-Invoicer.jpg" alt="Invoicer web application dashboard" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Web Application</span>
+              <h3 class="project__title">Invoicer</h3>
+              <p class="project__desc">Web invoicing system to create VAT invoices, record payments and track outstanding balances.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A web invoicing system for small businesses: create VAT invoices, record payments against them and see at a glance what is outstanding or overdue.</p>
+              <h4 class="pm-h">Key features</h4>
+              <ul class="pm-list">
+                <li>Dashboard with invoiced, collected, outstanding and overdue totals, top clients and CSV export</li>
+                <li>Clients (including TRN) and reusable items with tax rates</li>
+                <li>Invoices with line items, payment entries and PDF download</li>
+                <li>Invoice list with filters and Excel export</li>
+                <li>User management with Admin and User roles</li>
+                <li>Settings for logo branding, invoice numbering, currency and VAT rounding</li>
+              </ul>
+              <p class="pm-note">Planned next: emailing invoices from the app, password recovery by email and a database upgrade for larger deployments.</p>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project11.jpeg" alt="Hospitality Kiosk" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Desktop · Kiosk</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Hospitality Kiosk</h3>
-                <p class="project__desc">Desktop and web application for self-service hospitality kiosk transactions.</p>
-                <span class="project__link project__link--locked"><i class="ri-lock-line"></i> Confidential</span>
+          <article class="project spotlight" data-platform="Desktop" data-version="Version 2.0" data-doc="assets/pdf/TimeSheet Manager -QuickUserManual V2.0.pdf">
+            <div class="project__media">
+              <img src="assets/img/Project-TimeSheet.jpg" alt="TimeSheet Manager weekly timesheet screen" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop</span>
+              <h3 class="project__title">TimeSheet Manager</h3>
+              <p class="project__desc">Desktop timesheet application for logging weekly hours by project and task, synced to a central server.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A desktop timesheet application where staff log their weekly hours by project and task, synchronised to a central server for reporting.</p>
+              <h4 class="pm-h">Key features</h4>
+              <ul class="pm-list">
+                <li>Registration and login, with OTP-based password reset</li>
+                <li>Add assigned projects and task rows to the weekly sheet</li>
+                <li>Task category, task type and activity type per row, with hours per day</li>
+                <li>Week-by-week navigation with daily totals</li>
+                <li>Descriptions on individual time entries</li>
+                <li>Sync to the server, plus reports that can be printed or saved as PDF/XPS</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project11.jpeg" alt="Success Factor Integration" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Desktop · Services</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Success factor integration</h3>
-                <p class="project__desc">Developed services and a desktop-based application integrated with a Human Capital Management System to streamline HR processes.</p>
-                <span class="project__link project__link--locked"><i class="ri-lock-line"></i> Confidential</span>
+          <article class="project spotlight" data-platform="Desktop" data-doc="assets/pdf/Chat Application-QuickUserManual.pdf">
+            <div class="project__media">
+              <img src="assets/img/Project-Chat.jpg" alt="Chat Application conversation screen" loading="lazy" decoding="async">
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop</span>
+              <h3 class="project__title">Chat Application</h3>
+              <p class="project__desc">Internal desktop chat application for real-time team messaging.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip"><i class="ri-file-text-line"></i> User manual</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">An internal desktop chat application for messaging between colleagues inside a company.</p>
+              <h4 class="pm-h">Key features</h4>
+              <ul class="pm-list">
+                <li>Sign-up and sign-in</li>
+                <li>Conversation list with search</li>
+                <li>One-to-one messaging with emoji</li>
+                <li>File and picture attachments</li>
+                <li>Profile settings</li>
+              </ul>
+            </template>
+          </article>
 
-          <div class="project__card">
-            <img src="assets/img/Project11.jpeg" alt="Human Capital Management System(HCMS)" class="project__img" loading="lazy">
-            <div class="project__overlay">
-              <div class="project__top">
-                <span class="project__tag">Web Application · Mobile</span>
-              </div>
-              <div class="project__bottom">
-                <h3 class="project__title">Human Capital Management System(HCMS)</h3>
-                <p class="project__desc">Developed and maintained a web and mobile-based Human Capital Management System to optimize HR operations.</p>
-                <span class="project__link project__link--locked"><i class="ri-lock-line"></i> Confidential</span>
+          <article class="project spotlight" data-platform="Kiosk, Desktop, Web">
+            <div class="project__media project__media--art" style="--art-a:#c9a86a; --art-b:#14233b">
+              <div class="project__art" aria-hidden="true"><i class="ri-car-line"></i></div>
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop / Kiosk</span>
+              <h3 class="project__title">Vehicle Insurance (Kiosk)</h3>
+              <p class="project__desc">Desktop and web application for self-service vehicle insurance kiosk transactions.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip project__chip--locked"><i class="ri-lock-line"></i> Confidential</span>
               </div>
             </div>
-          </div>
+            <template class="project__more">
+              <p class="pm-lead">A self-service kiosk application, with a web counterpart, that lets customers complete vehicle insurance transactions on their own.</p>
+              <h4 class="pm-h">Scope</h4>
+              <ul class="pm-list">
+                <li>Kiosk desktop application</li>
+                <li>Web application for the same transactions</li>
+              </ul>
+            </template>
+          </article>
+
+          <article class="project spotlight" data-platform="Kiosk, Desktop, Web">
+            <div class="project__media project__media--art" style="--art-a:#d4a373; --art-b:#3a2a1c">
+              <div class="project__art" aria-hidden="true"><i class="ri-hotel-line"></i></div>
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop / Kiosk</span>
+              <h3 class="project__title">Hospitality Kiosk</h3>
+              <p class="project__desc">Desktop and web application for self-service hospitality kiosk transactions.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip project__chip--locked"><i class="ri-lock-line"></i> Confidential</span>
+              </div>
+            </div>
+            <template class="project__more">
+              <p class="pm-lead">A self-service kiosk application, with a web counterpart, for hospitality transactions handled by guests themselves.</p>
+              <h4 class="pm-h">Scope</h4>
+              <ul class="pm-list">
+                <li>Kiosk desktop application</li>
+                <li>Web application for the same transactions</li>
+              </ul>
+            </template>
+          </article>
+
+          <article class="project spotlight" data-platform="Services, Desktop">
+            <div class="project__media project__media--art" style="--art-a:#7fa7c9; --art-b:#16324f">
+              <div class="project__art" aria-hidden="true"><i class="ri-git-merge-line"></i></div>
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Desktop / Services</span>
+              <h3 class="project__title">Success Factor Integration</h3>
+              <p class="project__desc">Developed services and a desktop-based application integrated with a Human Capital Management System to streamline HR processes.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip project__chip--locked"><i class="ri-lock-line"></i> Confidential</span>
+              </div>
+            </div>
+            <template class="project__more">
+              <p class="pm-lead">Integration services and a desktop application connected to a Human Capital Management System, built to streamline HR processes.</p>
+              <h4 class="pm-h">Scope</h4>
+              <ul class="pm-list">
+                <li>Integration services</li>
+                <li>Desktop application for HR users</li>
+              </ul>
+            </template>
+          </article>
+
+          <article class="project spotlight" data-platform="Web, Mobile">
+            <div class="project__media project__media--art" style="--art-a:#a3b18a; --art-b:#25332a">
+              <div class="project__art" aria-hidden="true"><i class="ri-team-line"></i></div>
+            </div>
+            <div class="project__body">
+              <span class="project__tag mono">Web Application / Mobile</span>
+              <h3 class="project__title">Human Capital Management System (HCMS)</h3>
+              <p class="project__desc">Developed and maintained a web and mobile-based Human Capital Management System to optimize HR operations.</p>
+              <div class="project__foot">
+                <button class="project__open" type="button" aria-haspopup="dialog">View details <i class="ri-arrow-right-line"></i></button>
+                <span class="project__chip project__chip--locked"><i class="ri-lock-line"></i> Confidential</span>
+              </div>
+            </div>
+            <template class="project__more">
+              <p class="pm-lead">A web and mobile Human Capital Management System for day-to-day HR operations, which I developed and maintained.</p>
+              <h4 class="pm-h">Scope</h4>
+              <ul class="pm-list">
+                <li>Web application</li>
+                <li>Mobile application</li>
+                <li>Ongoing maintenance</li>
+              </ul>
+            </template>
+          </article>
 
         </div>
       </div>
     </section>
 
     <!-- ==================== TESTIMONIALS ==================== -->
-    <section class="testimonials section">
+    <section class="testimonials section" id="testimonials" data-scene="testimonials">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Client Feedback</span>
-          <h2 class="section__title">Testimonials</h2>
-        </div>
+        <header class="section-head">
+          <div class="eyebrow" data-reveal>Client feedback</div>
+          <h2 class="section-title" data-reveal="title">What people <span class="accent-text">say</span></h2>
+        </header>
 
-        <div class="testimonials__grid">
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Testimonials" data-reveal>
+          <div class="carousel__stage" id="carousel-stage">
+            <div class="carousel__ring" id="carousel-ring">
 
-          <div class="testimonial__card">
-            <div class="testimonial__stars">
-              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
-            </div>
-            <p class="testimonial__quote">"Great Work! It was a real pleasure to have worked with him. If you are looking for a programmer with good knowledge to develop a fully functional application, he will definitely be a great choice."</p>
-            <div class="testimonial__author">
-              <span class="testimonial__name">Mr. Karthick Sivakumar</span>
-              <span class="testimonial__role">Managing Director</span>
+              <figure class="tcard" style="--i:0">
+                <div class="tcard__stars" aria-label="5 out of 5 stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+                <blockquote class="tcard__quote">"Great Work! It was a real pleasure to have worked with him. If you are looking for a programmer with good knowledge to develop a fully functional application, he will definitely be a great choice."</blockquote>
+                <figcaption class="tcard__author"><span class="tcard__avatar">KS</span><span><strong>Mr. Karthick Sivakumar</strong><small class="mono">Managing Director</small></span></figcaption>
+              </figure>
+
+              <figure class="tcard" style="--i:1">
+                <div class="tcard__stars" aria-label="5 out of 5 stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+                <blockquote class="tcard__quote">"Jitendhra and I have great compatibility and common understanding about programming that has made all the projects we worked on very successful."</blockquote>
+                <figcaption class="tcard__author"><span class="tcard__avatar">SM</span><span><strong>Mr. Senguttuvan Manalingam</strong><small class="mono">Project Manager</small></span></figcaption>
+              </figure>
+
+              <figure class="tcard" style="--i:2">
+                <div class="tcard__stars" aria-label="5 out of 5 stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+                <blockquote class="tcard__quote">"Excellent Work Jitendhra. He is a passionate guy. He knows what we need, resulting in expected outputs. He is available 24/7 for all technical related issues."</blockquote>
+                <figcaption class="tcard__author"><span class="tcard__avatar">NT</span><span><strong>Mr. Nithin Thomas</strong><small class="mono">Senior Manager</small></span></figcaption>
+              </figure>
+
+              <figure class="tcard" style="--i:3">
+                <div class="tcard__stars" aria-label="4.5 out of 5 stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-half-fill"></i></div>
+                <blockquote class="tcard__quote">"I was impressed with his work. This quality of his makes the product efficient."</blockquote>
+                <figcaption class="tcard__author"><span class="tcard__avatar">JJ</span><span><strong>Mr. Jayaraj Jayaraman</strong><small class="mono">Managing Director</small></span></figcaption>
+              </figure>
+
+              <figure class="tcard" style="--i:4">
+                <div class="tcard__stars" aria-label="4 out of 5 stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line"></i></div>
+                <blockquote class="tcard__quote">"He was well organised and streamlined from start to finish. His thoughts always aimed for the best outcome and the most perfect output."</blockquote>
+                <figcaption class="tcard__author"><span class="tcard__avatar">AM</span><span><strong>Mr. Ahmed Samy Mansour</strong><small class="mono">Section Head — Manufacturing &amp; Planning</small></span></figcaption>
+              </figure>
+
             </div>
           </div>
 
-          <div class="testimonial__card">
-            <div class="testimonial__stars">
-              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
-            </div>
-            <p class="testimonial__quote">"Jitendhra and I have great compatibility and common understanding about programming that has made all the projects we worked on very successful."</p>
-            <div class="testimonial__author">
-              <span class="testimonial__name">Mr. Senguttuvan Manalingam</span>
-              <span class="testimonial__role">Project Manager</span>
-            </div>
+          <div class="carousel__controls">
+            <button class="icon-btn icon-btn--lg" id="carousel-prev" type="button" aria-label="Previous testimonial"><i class="ri-arrow-left-line"></i></button>
+            <div class="carousel__dots" id="carousel-dots" role="tablist" aria-label="Choose testimonial"></div>
+            <button class="icon-btn icon-btn--lg" id="carousel-next" type="button" aria-label="Next testimonial"><i class="ri-arrow-right-line"></i></button>
           </div>
-
-          <div class="testimonial__card">
-            <div class="testimonial__stars">
-              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
-            </div>
-            <p class="testimonial__quote">"Excellent Work Jitendhra. He is a passionate guy. He knows what we need, resulting in expected outputs. He is available 24/7 for all technical related issues."</p>
-            <div class="testimonial__author">
-              <span class="testimonial__name">Mr. Nithin Thomas</span>
-              <span class="testimonial__role">Senior Manager</span>
-            </div>
-          </div>
-
-          <div class="testimonial__card">
-            <div class="testimonial__stars">
-              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-half-fill"></i>
-            </div>
-            <p class="testimonial__quote">"I was impressed with his work. This quality of his makes the product efficient."</p>
-            <div class="testimonial__author">
-              <span class="testimonial__name">Mr. Jayaraj Jayaraman</span>
-              <span class="testimonial__role">Managing Director</span>
-            </div>
-          </div>
-
-          <div class="testimonial__card">
-            <div class="testimonial__stars">
-              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line"></i>
-            </div>
-            <p class="testimonial__quote">"He was well organised and streamlined from start to finish. His thoughts always aimed for the best outcome and the most perfect output."</p>
-            <div class="testimonial__author">
-              <span class="testimonial__name">Mr. Ahmed Samy Mansour</span>
-              <span class="testimonial__role">Section Head — Manufacturing &amp; Planning</span>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
     <!-- ==================== CONTACT ==================== -->
-    <section class="contact section" id="contact">
+    <section class="contact section" id="contact" data-scene="contact">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Get In Touch</span>
-          <h2 class="section__title">Contact Me</h2>
-          <p class="section__subtitle">Have a project in mind? Let's talk.</p>
-          <div class="hero__badge contact__availability">
-            <span class="hero__badge-pulse"></span>
-            Available for new projects
-          </div>
-        </div>
+        <div class="contact__panel" data-reveal="scale">
+          <div class="contact__intro">
+            <div class="eyebrow">Get in touch</div>
+            <h2 class="section-title">Let's build something <span class="accent-text">great together.</span></h2>
+            <p class="contact__text">Have a project in mind? Whether you have a project, a question, or just want to connect — my inbox is always open.</p>
 
-        <div class="contact__grid">
+            <div class="status-pill"><i class="ri-briefcase-4-line"></i> Open to new projects</div>
 
-          <div class="contact__info">
-            <h3 class="contact__info-title">Let's build something great together</h3>
-            <p class="contact__info-text">Whether you have a project, a question, or just want to connect — my inbox is always open.</p>
-
-            <div class="contact__channels">
-              <div class="contact__channel">
-                <div class="contact__channel-icon"><i class="ri-mail-line"></i></div>
-                <div class="contact__channel-body">
-                  <span class="contact__channel-label">Email</span>
-                  <span class="contact__channel-value">jrr_ddp@yahoo.com</span>
-                </div>
-              </div>
-              <div class="contact__channel">
-                <div class="contact__channel-icon"><i class="ri-whatsapp-line"></i></div>
-                <div class="contact__channel-body">
-                  <span class="contact__channel-label">WhatsApp</span>
-                  <a href="https://api.whatsapp.com/send?phone=971551533823&text=Hello, more information!" target="_blank" rel="noopener noreferrer" class="contact__channel-link">+971 551 533 823 <i class="ri-arrow-right-up-line"></i></a>
-                </div>
-              </div>
-              <div class="contact__channel">
-                <div class="contact__channel-icon"><i class="ri-messenger-line"></i></div>
-                <div class="contact__channel-body">
-                  <span class="contact__channel-label">Messenger</span>
-                  <a href="https://m.me/jitendhraRR" target="_blank" rel="noopener noreferrer" class="contact__channel-link">@JitendhraRR <i class="ri-arrow-right-up-line"></i></a>
-                </div>
-              </div>
-            </div>
+            <ul class="contact__channels">
+              <li>
+                <a class="channel spotlight" href="mailto:jrr_ddp@yahoo.com">
+                  <span class="channel__icon"><i class="ri-mail-line"></i></span>
+                  <span class="channel__body"><span class="channel__label mono">Email</span><span class="channel__value">jrr_ddp@yahoo.com</span></span>
+                  <i class="ri-arrow-right-up-line channel__arrow"></i>
+                </a>
+              </li>
+              <li>
+                <a class="channel spotlight" href="https://api.whatsapp.com/send?phone=971551533823&amp;text=Hello, more information!" target="_blank" rel="noopener noreferrer">
+                  <span class="channel__icon"><i class="ri-whatsapp-line"></i></span>
+                  <span class="channel__body"><span class="channel__label mono">WhatsApp</span><span class="channel__value">+971 551 533 823</span></span>
+                  <i class="ri-arrow-right-up-line channel__arrow"></i>
+                </a>
+              </li>
+              <li>
+                <a class="channel spotlight" href="https://m.me/jitendhraRR" target="_blank" rel="noopener noreferrer">
+                  <span class="channel__icon"><i class="ri-messenger-line"></i></span>
+                  <span class="channel__body"><span class="channel__label mono">Messenger</span><span class="channel__value">@JitendhraRR</span></span>
+                  <i class="ri-arrow-right-up-line channel__arrow"></i>
+                </a>
+              </li>
+              <li>
+                <a class="channel spotlight" href="https://www.linkedin.com/in/jitendhra-ramaswamy-sd-de/" target="_blank" rel="noopener noreferrer">
+                  <span class="channel__icon"><i class="ri-linkedin-box-line"></i></span>
+                  <span class="channel__body"><span class="channel__label mono">LinkedIn</span><span class="channel__value">Jitendhra Ramasamy</span></span>
+                  <i class="ri-arrow-right-up-line channel__arrow"></i>
+                </a>
+              </li>
+            </ul>
           </div>
 
           <form class="contact__form" id="contact-form" novalidate>
-            <div class="form__group">
-              <label class="form__label" for="contact-name">Name</label>
-              <input type="text" id="contact-name" name="user_name" class="form__input" placeholder="Your name" required>
+            <h3 class="contact__form-title">Send a message</h3>
+            <div class="field">
+              <input type="text" id="contact-name" name="user_name" class="field__input" placeholder=" " autocomplete="name" required>
+              <label class="field__label" for="contact-name">Your name</label>
             </div>
-            <div class="form__group">
-              <label class="form__label" for="contact-email">Email</label>
-              <input type="email" id="contact-email" name="user_email" class="form__input" placeholder="your@email.com" required>
+            <div class="field">
+              <input type="email" id="contact-email" name="user_email" class="field__input" placeholder=" " autocomplete="email" required>
+              <label class="field__label" for="contact-email">Email address</label>
             </div>
-            <div class="form__group form__group--textarea">
-              <label class="form__label" for="contact-project">Message</label>
-              <textarea id="contact-project" name="user_project" class="form__input form__textarea" placeholder="Tell me about your project..." required></textarea>
+            <div class="field field--grow">
+              <textarea id="contact-project" name="user_project" class="field__input field__input--area" placeholder=" " rows="5" required></textarea>
+              <label class="field__label" for="contact-project">Tell me about your project…</label>
             </div>
-            <p class="form__message" id="contact-message" aria-live="polite"></p>
-            <button type="submit" class="btn btn--primary btn--full">
-              Send Message <i class="ri-send-plane-line"></i>
+            <p class="form__message mono" id="contact-message" aria-live="polite"></p>
+            <button type="submit" class="btn btn--primary btn--full magnetic" id="contact-submit">
+              <span>Send Message</span><i class="ri-send-plane-line"></i>
             </button>
           </form>
-
         </div>
       </div>
     </section>
@@ -1080,45 +1302,77 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container footer__container">
-      <div class="footer__brand">
-        <span class="footer__logo">JRR<span class="nav__logo-dot">.</span></span>
-        <p class="footer__tagline">Full Stack Developer · UAE</p>
+  <footer class="footer" id="footer" data-scene="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#home" class="nav__logo footer__logo" aria-label="Back to top"><img src="assets/img/Header_Logo.png" alt="" width="215" height="100"></a>
+          <p class="footer__tagline">Full Stack Developer, Dubai, UAE</p>
+        </div>
+        <ul class="footer__nav">
+          <li><a href="#home" class="footer__link">Home</a></li>
+          <li><a href="#about" class="footer__link">About</a></li>
+          <li><a href="#skills" class="footer__link">Skills</a></li>
+          <li><a href="#portfolio" class="footer__link">Projects</a></li>
+          <li><a href="#contact" class="footer__link">Contact</a></li>
+        </ul>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/jitendhra-ramaswamy-sd-de/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+          <a href="https://github.com/jrr-ddp" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="ri-github-line"></i></a>
+          <a href="https://watermelon.team/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Watermelon Team"><i class="ri-global-line"></i></a>
+        </div>
       </div>
-      <ul class="footer__nav">
-        <li><a href="#home"      class="footer__link">Home</a></li>
-        <li><a href="#skills"    class="footer__link">Skills</a></li>
-        <li><a href="#portfolio" class="footer__link">Projects</a></li>
-        <li><a href="#contact"   class="footer__link">Contact</a></li>
-      </ul>
-      <div class="footer__social">
-        <a href="https://www.linkedin.com/in/jitendhra-ramaswamy-sd-de/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
-        <a href="https://github.com/jrr-ddp" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="GitHub"><i class="ri-github-line"></i></a>
-        <a href="https://watermelon.team/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="WatermelonTech"><i class="ri-global-line"></i></a>
+
+      <div class="footer__word" aria-hidden="true">JITENDHRA</div>
+
+      <div class="footer__bottom">
+        <span class="mono">© <span id="currentYear">2026</span> Jitendhra Ramasamy. All rights reserved.</span>
+        <a href="#home" class="footer__totop mono">Back to top <i class="ri-arrow-up-line"></i></a>
       </div>
-      <span class="footer__copy">© <span id="currentYear"></span> Jitendhra Ramasamy. All rights reserved.</span>
     </div>
   </footer>
 
-  <!-- WhatsApp float -->
-  <a href="https://api.whatsapp.com/send?phone=971551533823&text=Hello%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect!"
-     target="_blank"
-     rel="noopener noreferrer"
-     class="whatsapp-float"
-     aria-label="Chat on WhatsApp">
+  <!-- Floating actions -->
+  <a href="https://api.whatsapp.com/send?phone=971551533823&amp;text=Hello%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect!"
+     target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
     <i class="ri-whatsapp-line"></i>
   </a>
+  <a href="#home" class="scrollup" id="scroll-up" aria-label="Scroll to top"><i class="ri-arrow-up-line"></i></a>
 
-  <a href="#" class="scrollup" id="scroll-up" aria-label="Scroll to top">
-    <i class="ri-arrow-up-line"></i>
-  </a>
+  <!-- ==================== PROJECT DETAILS (popup) ==================== -->
+  <dialog class="pmodal" id="project-modal" aria-labelledby="pmodal-title" data-lenis-prevent>
+    <div class="pmodal__panel" tabindex="-1" autofocus>
+      <header class="pmodal__head">
+        <div class="pmodal__heading">
+          <span class="pmodal__tag mono" id="pmodal-tag"></span>
+          <h2 class="pmodal__title" id="pmodal-title"></h2>
+        </div>
+        <div class="pmodal__actions">
+          <span class="pmodal__count mono" id="pmodal-count"></span>
+          <button class="icon-btn" type="button" data-pm="prev" aria-label="Previous project"><i class="ri-arrow-left-line"></i></button>
+          <button class="icon-btn" type="button" data-pm="next" aria-label="Next project"><i class="ri-arrow-right-line"></i></button>
+          <button class="icon-btn pmodal__close" type="button" data-pm="close" aria-label="Close project details"><i class="ri-close-line"></i></button>
+        </div>
+      </header>
+      <div class="pmodal__body" id="pmodal-body">
+        <div class="pmodal__info">
+          <div class="pmodal__media" id="pmodal-media"></div>
+          <dl class="pmodal__meta" id="pmodal-meta"></dl>
+          <div class="pmodal__content" id="pmodal-content"></div>
+        </div>
+        <div class="pmodal__doc" id="pmodal-doc"></div>
+      </div>
+    </div>
+  </dialog>
 
-  <script src="assets/js/scrollreveal.min.js"></script>
-  <script src="assets/js/ScrollingCounter.js"></script>
-  <script src="assets/js/swiper-bundle1.min.js"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="assets/js/main.js"></script>
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 
+  <!-- App -->
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/scene.js" async></script>
 </body>
 </html>

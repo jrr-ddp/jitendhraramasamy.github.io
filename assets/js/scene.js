@@ -3,7 +3,7 @@
    A single particle system that morphs between shapes as you scroll
    through sections. Listens to "section:change" and "theme:change".
    ===================================================================== */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from '../vendor/three/three.module.min.js';
 
 const canvas = document.getElementById('webgl');
 const root = document.documentElement;

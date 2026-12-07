@@ -779,12 +779,12 @@
 
   if (pmodal && projectCards.length && typeof pmodal.showModal === 'function') {
     // PDF.js renders the user manuals as page images inside the popup
-    const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+    const PDFJS = new URL('assets/vendor/pdfjs/', document.baseURI).href;
     let pdfjsLib = null;
     const loadPdfjs = () => {
       if (!pdfjsLib) {
-        pdfjsLib = import(PDFJS + 'pdf.min.mjs').then((lib) => {
-          lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+        pdfjsLib = import(PDFJS + 'pdf.min.js').then((lib) => {
+          lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
           return lib;
         });
         pdfjsLib.catch(() => { pdfjsLib = null; });
@@ -847,7 +847,8 @@
       try {
         const lib = await loadPdfjs();
         if (id !== session) return;
-        docTask = lib.getDocument({ url, isEvalSupported: false });
+        // verbosity 0 = errors only: the manuals' embedded fonts make PDF.js log harmless "TT: undefined function" warnings
+        docTask = lib.getDocument({ url, isEvalSupported: false, verbosity: 0 });
         const pdf = await docTask.promise;
         if (id !== session) return;
 

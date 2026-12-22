@@ -1056,30 +1056,33 @@
     }
   }
 
-  // Local time in Dubai, so visitors in other time zones know when to expect a reply
-  const clock = $('#contact-clock');
-  if (clock) {
-    let timeFmt = null;
-    let hourFmt = null;
+  // Local time in Dubai and India, so visitors in other time zones know when to expect a reply
+  const clocks = $$('.contact__clock[data-tz]').map((clock) => {
+    const timeZone = clock.dataset.tz;
     try {
-      timeFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', minute: '2-digit' });
-      hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', hourCycle: 'h23' });
-    } catch (err) { /* no time zone data: leave the clock hidden */ }
+      return {
+        clock,
+        timeEl: $('time', clock),
+        icon: $('i', clock),
+        timeFmt: new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' }),
+        hourFmt: new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', hourCycle: 'h23' }),
+      };
+    } catch (err) { return null; /* no time zone data: leave this clock hidden */ }
+  }).filter(Boolean);
 
-    if (timeFmt) {
-      const timeEl = $('#contact-time', clock);
-      const icon = $('i', clock);
-      const tick = () => {
-        const now = new Date();
+  if (clocks.length) {
+    const tick = () => {
+      const now = new Date();
+      clocks.forEach(({ timeEl, icon, timeFmt, hourFmt }) => {
         const hour = parseInt(hourFmt.format(now), 10);
         timeEl.textContent = timeFmt.format(now);
         timeEl.dateTime = now.toISOString();
         icon.className = hour >= 6 && hour < 19 ? 'ri-sun-line' : 'ri-moon-clear-line';
-      };
-      tick();
-      clock.hidden = false;
-      setTimeout(() => { tick(); setInterval(tick, 60000); }, 60050 - (Date.now() % 60000));
-    }
+      });
+    };
+    tick();
+    clocks.forEach(({ clock }) => { clock.hidden = false; });
+    setTimeout(() => { tick(); setInterval(tick, 60000); }, 60050 - (Date.now() % 60000));
   }
 
   /* ==================== CONTACT FORM (EmailJS) ==================== */

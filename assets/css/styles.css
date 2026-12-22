@@ -963,10 +963,11 @@ html:not(.js) .preloader { display: none; }
 .chip i { color: var(--accent); font-size: 1rem; }
 
 /* The face fills roughly 32–71% across and 7–51% down the portrait, so the
-   long chip sits on the shoulder (from 55% down) and never crosses it. */
+   long chip sits on the shoulder (from 55% down) and never crosses it. The
+   left chip stays above a name plate whose role runs to two lines. */
 .chip--1 { top: 9%; left: -12%; transform: translateZ(80px); }
 .chip--2 { top: 55%; right: -10%; transform: translateZ(120px); }
-.chip--3 { bottom: 26%; left: -16%; transform: translateZ(60px); }
+.chip--3 { bottom: 31%; left: -16%; transform: translateZ(60px); }
 
 .chip--3 i { color: var(--accent-2); }
 
@@ -2072,7 +2073,8 @@ html:not(.js) .skill__fill { width: calc(var(--level) * 1%); }
 
 .contact__panel:hover::after { opacity: 1; }
 
-.contact__meta {
+.contact__meta,
+.contact__clocks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2873,7 +2875,7 @@ html.modal-open { overflow: hidden; }
   .chip { font-size: 0.7rem; padding: 0.45rem 0.7rem; }
   .chip--1 { left: -6%; transform: translateZ(40px); }
   .chip--2 { right: -5%; transform: translateZ(50px); }
-  .chip--3 { left: -8%; bottom: 30%; transform: translateZ(30px); }
+  .chip--3 { left: -8%; bottom: 35%; transform: translateZ(30px); }
 
   .about-card__exp { left: -14px; }
 
@@ -2884,14 +2886,22 @@ html.modal-open { overflow: hidden; }
   .projects__meta { align-items: flex-start; }
 }
 
-/* Small phones: a tighter name plate so the role stays on one line and the
-   lower chips have room above it. */
+/* Small phones: a tighter name plate and smaller chips, so the lower chips
+   keep their room above the plate. */
 @media (max-width: 400px) {
   .hero-card__plate { left: 10px; right: 10px; bottom: 10px; padding: 0.65rem 0.8rem; }
   .hero-card__plate-role { font-size: 0.9rem; }
   .hero-card__plate-co { font-size: 0.74rem; }
   .chip { font-size: 0.64rem; padding: 0.4rem 0.6rem; gap: 0.35rem; }
   .chip i { font-size: 0.9rem; }
+}
+
+/* The smallest phones (320px wide): the plate drops its label line. */
+@media (max-width: 359px) {
+  .hero-card__plate-label { display: none; }
+  .hero-card__plate-role { font-size: 0.86rem; }
+  .chip { font-size: 0.6rem; padding: 0.36rem 0.5rem; }
+  .chip i { font-size: 0.82rem; }
 }
 
 @media (min-width: 768px) {
@@ -2971,6 +2981,19 @@ html.modal-open { overflow: hidden; }
   .project__body { padding: 1.1rem 1.3rem 1.25rem; }
   .projects.is-horizontal .projects__head { margin-bottom: 1.5rem; }
   .projects.is-horizontal .section-title { font-size: 2.8rem; }
+}
+
+/* Small laptops: the hero card shrinks to 300–370px, about phone size, and
+   the role runs to two lines. Phone-sized chips with less depth keep them off
+   the plate and inside the screen. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-card__plate { left: 12px; right: 12px; bottom: 12px; padding: 0.7rem 0.9rem; }
+  .hero-card__plate-role { font-size: 0.94rem; }
+  .hero-card__plate-co { font-size: 0.78rem; }
+  .chip { font-size: 0.72rem; padding: 0.45rem 0.75rem; }
+  .chip--1 { left: -8%; transform: translateZ(50px); }
+  .chip--2 { right: -6%; transform: translateZ(50px); }
+  .chip--3 { left: -10%; bottom: 35%; transform: translateZ(40px); }
 }
 
 @media (min-width: 1280px) {
